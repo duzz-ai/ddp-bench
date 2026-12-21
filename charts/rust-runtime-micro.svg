@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 446" width="920" height="446" role="img" aria-label="Compiled Native Runtime Microbenchmarks (0 AGPL / GPL Crates)">
+<defs>
+  <linearGradient id="ddpGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#06B6D4"/>
+    <stop offset="100%" stop-color="#22D3EE"/>
+  </linearGradient>
+  <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#10B981"/>
+    <stop offset="100%" stop-color="#34D399"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="920" height="446" rx="16" fill="#0F172A"/>
+<rect x="1" y="1" width="918" height="444" rx="15" fill="none" stroke="#24344F" stroke-width="1.5"/>
+<text x="36" y="42" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700">Compiled Native Runtime Microbenchmarks (0 AGPL / GPL Crates)</text>
+<text x="36" y="66" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Each bar compares matching units strictly inside its own sub-scale (local release benches paired with live cloud metrics)</text>
+<rect x="36" y="90" width="414" height="152" rx="12" fill="#111C33" stroke="#24344F" stroke-width="1"/>
+<text x="54" y="115" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">QuickJS Sandbox (Startup &amp; 100-Step)</text>
+<text x="432" y="117" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end">81 us</text>
+<text x="54" y="132" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10">Axis: 0 to 300 us (lower is better)</text>
+<text x="54" y="156.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Local arm64 startup</text>
+<rect x="184" y="146" width="40.5" height="12" rx="3" fill="#22D3EE"/>
+<text x="230.5" y="156" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">81 us</text>
+<text x="54" y="179.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Local 100-step loop</text>
+<rect x="184" y="169" width="22.5" height="12" rx="3" fill="#34D399"/>
+<text x="212.5" y="179" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">45 us</text>
+<text x="54" y="202.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Cloud GKE startup</text>
+<rect x="184" y="192" width="149.0" height="12" rx="3" fill="#94A3B8"/>
+<text x="339.0" y="202" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">298 us</text>
+<text x="54" y="225.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Cloud 100-step loop</text>
+<rect x="184" y="215" width="71.0" height="12" rx="3" fill="#34D399"/>
+<text x="261.0" y="225" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">142 us</text>
+<rect x="470" y="90" width="414" height="152" rx="12" fill="#111C33" stroke="#24344F" stroke-width="1"/>
+<text x="488" y="115" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">UI Tree Query Filter (filter_ui_tree_query)</text>
+<text x="866" y="117" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end">5.1x live</text>
+<text x="488" y="132" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10">Axis: 0 to 100 ms live | 1k-node bench = 139.3 us (-99.7%)</text>
+<text x="488" y="156.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Live full /v1/ui-tree</text>
+<rect x="618" y="146" width="136.9" height="12" rx="3" fill="#64748B"/>
+<text x="761.0" y="156" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">91.3 ms</text>
+<text x="488" y="184.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Live ?query= filter</text>
+<rect x="618" y="174" width="27.0" height="12" rx="3" fill="#22D3EE"/>
+<text x="651.0" y="184" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">18.0 ms (-92.7%)</text>
+<text x="488" y="212.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Local 1k-node kernel</text>
+<rect x="618" y="202" width="4.0" height="12" rx="3" fill="#34D399"/>
+<text x="628.0" y="212" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">139.3 us</text>
+<rect x="36" y="256" width="414" height="152" rx="12" fill="#111C33" stroke="#24344F" stroke-width="1"/>
+<text x="54" y="281" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Dirty-Rect Settle &amp; Policy Eval</text>
+<text x="432" y="283" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end">94.7 ns</text>
+<text x="54" y="298" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10">Axis: 0 to 300 us (1,000 policy evals = 94.7 us)</text>
+<text x="54" y="322.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">1080p BGRA 8x8 settle</text>
+<rect x="184" y="312" width="144.8" height="12" rx="3" fill="#22D3EE"/>
+<text x="334.9" y="322" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">289.7 us (3,452 fps)</text>
+<text x="54" y="350.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">1,000 policy evals</text>
+<rect x="184" y="340" width="47.3" height="12" rx="3" fill="#34D399"/>
+<text x="237.3" y="350" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">94.7 us (94.7 ns ea)</text>
+<rect x="470" y="256" width="414" height="152" rx="12" fill="#111C33" stroke="#24344F" stroke-width="1"/>
+<text x="488" y="281" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Video Segment Recorder (CMAF Mux)</text>
+<text x="866" y="283" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end">20.4x</text>
+<text x="488" y="298" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10">Matching units per pair (latency us | peak RSS MiB)</text>
+<text x="488" y="322.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Python mux (p50)</text>
+<rect x="618" y="312" width="150.0" height="12" rx="3" fill="#64748B"/>
+<text x="774.0" y="322" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">652 us</text>
+<text x="488" y="345.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Native mux (p50)</text>
+<rect x="618" y="335" width="7.4" height="12" rx="3" fill="#34D399"/>
+<text x="631.4" y="345" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">32 us (13.6k seg/s)</text>
+<text x="488" y="368.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Python peak RSS</text>
+<rect x="618" y="358" width="150.0" height="12" rx="3" fill="#64748B"/>
+<text x="774.0" y="368" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">124.8 MiB</text>
+<text x="488" y="391.5" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Native peak RSS</text>
+<rect x="618" y="381" width="40.5" height="12" rx="3" fill="#22D3EE"/>
+<text x="664.5" y="391" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">33.7 MiB (-73%)</text>
+<line x1="36" y1="404" x2="884" y2="404" stroke="#24344F" stroke-width="1"/>
+<text x="36" y="426" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">QuickJS enforces 32 MiB heap, 512 KiB stack, 64 KiB source, 30s deadline, zero fs/net/env/eval. damage_settle &amp; policy eval are local CPU microbenchmarks.</text>
+<text x="884" y="426" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" text-anchor="end">duzz-ai/ddp-bench</text>
+</svg>

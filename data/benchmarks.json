@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "duzz-bench v2.0 / v2.1-fair",
+  "protocol": "duzz-device/2 (DDP2)",
+  "generated_from": "Verified hardware and cloud runtime measurements (public-safe aggregate export; no customer identifiers, hostnames, serials, internal crate paths, or commit metadata).",
+  "android_fleet_v1": {
+    "description": "10 real Android phones (Android 13, 16, and 17; Samsung and Google Pixel) executed in parallel. Baseline is best-case loopback Appium 3.8.0 (127.0.0.1:4723, zero WAN/TLS).",
+    "device_count": 10,
+    "script_version": "v1.0-fleet",
+    "metrics": {
+      "cold_attach_ms_p50": { "appium": 2199.98, "ddp2_hot": 218.53, "ddp2_cold": 522.67, "speedup_hot": 10.07, "speedup_cold": 4.21 },
+      "tap_0ms_ms_p50": { "appium": 66.36, "ddp2": 4.21, "speedup": 15.76 },
+      "tap_35ms_ms_p50": { "appium": 90.61, "ddp2": 44.05, "speedup": 2.06 },
+      "unicode_input_ms_p50": { "appium": 581.58, "ddp2": 14.87, "speedup": 39.11 },
+      "reaction_tree_ms_p50": { "appium": 186.5, "ddp2": 46.0, "speedup": 4.05 },
+      "storm_tap_ms_p50": { "appium": 82.31, "ddp2": 47.67, "speedup": 1.73 },
+      "burst_20_tap_tps_p50": { "appium": 17.74, "ddp2": 62.30, "speedup": 3.51 },
+      "sine_curve_500ms_hz_p50": { "appium": 86.03, "ddp2": 221.56, "speedup": 2.58, "android_17_appium_min_hz": 33.51 },
+      "scroll_item_42_ms_p50": { "appium": 11823.18, "ddp2": 5518.68, "speedup": 2.14 },
+      "log_storm_150k_single_read": { "appium_captured": 99415, "appium_dropped_pct": 33.72, "ddp2_captured": 150000, "ddp2_dropped_pct": 0.0, "caveat": "Single post-storm POST /se/log hits Appium's 10k ring cap. Streaming via mobile: startLogsBroadcast WS achieves 100% capture (see speedrun_v21_fair)." }
+    }
+  },
+  "single_device_pixel_6a_v030": {
+    "description": "Separate single-device v0.3.0 hillclimb on Google Pixel 6a (Android 16). NOT a 10-phone fleet number.",
+    "hello_attach_ms_p50": { "appium": 2144.0, "ddp2": 3.82, "ddp2_min": 3.16, "speedup": 561 },
+    "ui_tree_ms_p50": 5.52,
+    "display_info_ms_p50": 0.81,
+    "ping_ms_p50": 0.67,
+    "ui_wait_for_detect_ms": 18.0
+  },
+  "speedrun_v21_fair": {
+    "description": "10-arena paired full-loop autonomous agent speedrun (N=4 trials per driver across Google Pixel 8a and Samsung Galaxy A36 5G, Android 17). All supports_* short-circuits removed from Appium.",
+    "script_version": "v2.1-fair",
+    "seed": 20260412,
+    "fnv1a_checksum": "73db61eb",
+    "trials_per_driver": 4,
+    "appium_stack": {
+      "server": "3.8.0",
+      "driver": "uiautomator2@8.7.0",
+      "uiautomator2_server_apk": "v10.6.6"
+    },
+    "ddp2_version": "duzz-device/2 v0.4.0",
+    "summary": {
+      "speedrun_wall_s_p50": { "appium": 60.08, "ddp2": 29.78, "speedup": 2.02 },
+      "speedrun_wall_s_mean_std": { "appium_mean": 60.56, "appium_std": 5.15, "ddp2_mean": 29.81, "ddp2_std": 0.95 },
+      "speedrun_wall_s_ci95": { "appium": [52.36, 68.76], "ddp2": [28.30, 31.32] },
+      "cold_attach_ms_p50": { "appium": 2283.63, "ddp2": 530.39, "speedup": 4.31 },
+      "arenas_passed_p50": { "appium": 9.0, "ddp2": 10.0 },
+      "arenas_passed_mean_std": { "appium_mean": 9.00, "appium_std": 0.00, "ddp2_mean": 9.75, "ddp2_std": 0.50 },
+      "ui_tree_payload_bytes_mean": { "appium": 441046, "ddp2": 209702, "reduction_pct": 52.45 },
+      "ui_tree_est_tokens_mean": { "appium": 110262, "ddp2": 52427, "reduction_pct": 52.45 },
+      "total_rpc_calls_mean": { "appium": 132.5, "ddp2": 97.0 },
+      "log_storm_capture_pct_p50": { "appium_ws_broadcast": 100.0, "ddp2": 100.0 },
+      "storm_tap_delta_ms_p50": { "appium": 18.9, "ddp2": 2.2 },
+      "observability_signals_p50": { "appium": 3, "ddp2": 3 },
+      "canvas_charge_arena_pass_pct": { "appium": 0.0, "appium_rounds": "3/12", "ddp2": 100.0, "ddp2_rounds": "12/12" }
+    },
+    "per_arena_wall_ms_p50": [
+      { "arena": "tap_accuracy", "appium_ms": 1209.2, "ddp2_ms": 256.9, "appium_pass_pct": 100, "ddp2_pass_pct": 75, "note": "3/4 DDP2 trials passed (1 Galaxy A36 miss); Appium 4/4." },
+      { "arena": "slingshot", "appium_ms": 1484.9, "ddp2_ms": 318.5, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "note": "Appium split /actions passes (10.6-11.3 px err vs 0.0 px); DELETE /actions does not auto-release stuck pointer." },
+      { "arena": "chord_multitouch", "appium_ms": 570.0, "ddp2_ms": 577.6, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "note": "Appium passes static 6-ptr single /actions; cross-turn & 2-finger re-tap fail HTTP 400 in uiautomator2-server v10.6.6." },
+      { "arena": "burst_curve", "appium_ms": 2848.0, "ddp2_ms": 721.2, "appium_pass_pct": 100, "ddp2_pass_pct": 100 },
+      { "arena": "log_storm", "appium_ms": 3113.2, "ddp2_ms": 2742.9, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "note": "Both capture 15,000/15,000 with Appium WS startLogsBroadcast enabled." },
+      { "arena": "reaction_tree", "appium_ms": 2430.1, "ddp2_ms": 708.2, "appium_pass_pct": 100, "ddp2_pass_pct": 100 },
+      { "arena": "inputs_full", "appium_ms": 19103.6, "ddp2_ms": 9525.0, "appium_pass_pct": 100, "ddp2_pass_pct": 100 },
+      { "arena": "moving_target", "appium_ms": 10518.1, "ddp2_ms": 1995.1, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "note": "Matched 8 tries with 2-frame velocity prediction." },
+      { "arena": "observability", "appium_ms": 1728.4, "ddp2_ms": 998.9, "appium_pass_pct": 100, "ddp2_pass_pct": 100 },
+      { "arena": "canvas_charge", "appium_ms": 9376.6, "ddp2_ms": 6112.8, "appium_pass_pct": 0, "ddp2_pass_pct": 100, "note": "Appium ~700 ms GET /screenshot RTT overshoots the 70-85% sweet spot on 9/12 rounds." }
+    ]
+  },
+  "ios_real_iphone": {
+    "description": "Real physical USB iPhone 16 Pro (iOS 26.6, zero-WDA native Swift daemon v0.5.0 -> v0.6.0 via pure-asyncio USB forwarding) compared against legacy Appium 3.9.1 / WDA 16.17.7 baseline measured on iPhone 17 Pro Simulator (iOS 26.4.1). Cross-target caveat documented explicitly. iOS 27.0.1 Linux CoreDevice slots are verified online/healthy without separate published latency microbenchmarks.",
+    "legacy_wda_simulator_baseline": {
+      "target": "iPhone 17 Pro Simulator (iOS 26.4.1, Appium 3.9.1 / WDA 16.17.7)",
+      "session_attach_ms": 1386.2,
+      "ping_ms_p50": 47.68,
+      "tap_35ms_ms_p50": 381.70,
+      "ui_tree_ms_p50": 863.72,
+      "ui_tree_bytes_xml": 39694,
+      "appium_ram_mb_per_slot": 165
+    },
+    "real_iphone_16_pro_v05": {
+      "target": "Real USB iPhone 16 Pro (iOS 26.6, 0 WDA control calls)",
+      "session_attach_ms": 119.57,
+      "display_info_ms": 109.82,
+      "ping_ms_p50": 0.34,
+      "ui_tree_ms_p50": 272.48,
+      "tap_burst_20_ms": 551.71,
+      "tap_burst_20_tps": 36.25,
+      "tap_burst_transport_ms": 1.71,
+      "double_tap_ms_p50": 351.66,
+      "vision_ocr_total_ms_p50": 261.55,
+      "vision_ocr_engine_ms": 163.0
+    },
+    "real_iphone_16_pro_v06": {
+      "target": "Real USB iPhone 16 Pro (iOS 26.6, 0 WDA control calls, TCP_NODELAY)",
+      "session_attach_ms": 7.54,
+      "display_info_ms": 5.13,
+      "ping_ms_p50": 0.28,
+      "ui_tree_ms_p50": 114.68,
+      "ui_tree_diff_unchanged_savings_pct": 98.45,
+      "ui_tree_diff_1change_savings_pct": 64.4,
+      "reflex_arm_ms_p50": 4.56
+    },
+    "simulator_native_daemon_v05": {
+      "target": "iPhone 17 Simulator (iOS 26.4.1, zero-WDA native Swift daemon)",
+      "tap_burst_20_ms": 224.1,
+      "tap_burst_20_tps": 89.23,
+      "ui_tree_ms_p50": 26.76,
+      "ui_tree_speedup_vs_wda": 31.0
+    },
+    "ios_27_coredevice_note": "iOS 27.0.1 Linux CoreDevice slots (iPhone 16 Pro, iPhone Air) verified online and healthy with zero regressions using MIT-licensed CoreDevice stack; separate iOS 27.0.1 latency microbenchmarks are not yet published."
+  },
+  "chrome_browser_v2": {
+    "description": "Google Chrome 156 headless (1280x800) 10-arena v2.0 benchmark comparing sequential WebDriver/CDP vs DDP2 browser bridge v0.4.0.",
+    "attach_ms": { "baseline": 60.03, "ddp2": 13.29, "speedup": 4.52 },
+    "tap_p50_ms": { "baseline": 16.60, "ddp2": 0.95, "speedup": 17.5 },
+    "burst_20_tap_tps": { "baseline": 60.01, "ddp2": 134.28, "speedup": 2.24 },
+    "log_storm_15k": { "baseline_captured": 9994, "baseline_dropped_pct": 33.4, "ddp2_captured": 15000, "ddp2_dropped_pct": 0.0 },
+    "reaction_mean_ms": { "baseline": 15.63, "ddp2": 1.13, "speedup": 13.8 },
+    "unicode_ms": { "baseline": 15.76, "ddp2": 1.82, "speedup": 8.7 },
+    "moving_target_lag_ms": { "baseline": 218, "ddp2": 7, "speedup": 31.1 },
+    "arenas_passed": { "baseline": "4/10", "ddp2": "10/10" }
+  },
+  "compiled_native_micro": {
+    "description": "Compiled native runtime kernels (MIT/Apache-2.0, zero AGPL/GPL crates) powering sandboxed QuickJS scripting, UI tree filtering, dirty-rect settle detection, capability policy, and video segment muxing.",
+    "quickjs_sandbox_startup_us_p50": { "local_arm64": 81, "cloud_linux_gke": 298 },
+    "quickjs_sandbox_100_step_loop_us_p50": { "local_arm64": 45, "cloud_linux_gke": 142 },
+    "filter_ui_tree_query_1000_nodes": { "latency_us": 139.33, "bytes_before": 106377, "bytes_after": 347, "reduction_pct": 99.7, "prod_live_full_ms": 91.3, "prod_live_query_ms": 18.0, "prod_live_speedup": 5.1, "prod_live_reduction_pct": 92.7 },
+    "damage_settle_1080p_bgra": { "latency_us": 289.7, "effective_fps": 3452, "caveat": "Local CPU microbenchmark, not end-to-end streaming FPS." },
+    "capability_policy_eval_ns": { "ns_per_eval": 94.7, "trials": 200000 },
+    "cmaf_segment_mux_ms_p50": { "python_ms": 0.652, "native_ms": 0.032, "speedup": 20.4, "python_rss_mib": 124.84, "native_rss_mib": 33.67, "rss_reduction_pct": 73.0, "native_seg_per_s": 13558.7 },
+    "ws_relay_mib_per_s": { "python": 917.8, "native": 3844.5, "speedup": 4.19 }
+  },
+  "windows_gpu_desktop_note": {
+    "status": "End-to-end live verification completed on Windows Server 2022 + NVIDIA Tesla T4 GPU (3/3 checkpoints passed in 2m 45s with Win32 hardware scancodes and DXGI NVENC H.264 capture).",
+    "l4_note": "NVIDIA L4 is supported in serverless cloud IaC templates only (no live L4 E2E run recorded).",
+    "caveat": "No head-to-head Appium-desktop benchmark is claimed in this dataset."
+  }
+}

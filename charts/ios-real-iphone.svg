@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-label="iOS Native Zero-WDA Daemon vs Legacy Appium/WDA">
+<defs>
+  <linearGradient id="ddpGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#06B6D4"/>
+    <stop offset="100%" stop-color="#22D3EE"/>
+  </linearGradient>
+  <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#10B981"/>
+    <stop offset="100%" stop-color="#34D399"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="920" height="470" rx="16" fill="#0F172A"/>
+<rect x="1" y="1" width="918" height="468" rx="15" fill="none" stroke="#24344F" stroke-width="1.5"/>
+<text x="36" y="42" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700">iOS Native Zero-WDA Daemon vs Legacy Appium/WDA</text>
+<text x="36" y="66" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Real Physical USB iPhone 16 Pro (iOS 26.6, 0 WDA control calls) vs Legacy Appium 3.9.1 / WDA 16.17.7 (Simulator baseline)*</text>
+<rect x="572" y="28" width="12" height="12" rx="3" fill="#64748B"/>
+<text x="590" y="39" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Legacy WDA / v0.5.0</text>
+<rect x="742" y="28" width="12" height="12" rx="3" fill="url(#greenGrad)"/>
+<text x="760" y="39" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Native Daemon (v0.6.0)</text>
+<rect x="28" y="96" width="864" height="52" rx="8" fill="#111C33"/>
+<text x="40" y="120" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Session Attach (hello)</text>
+<text x="40" y="136" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">vs Legacy WDA (lower is better)</text>
+<rect x="290" y="105" width="440.0" height="15" rx="4" fill="#64748B"/>
+<text x="738.0" y="117" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">1,386.20 ms</text>
+<rect x="290" y="124" width="4.0" height="15" rx="4" fill="url(#greenGrad)"/>
+<text x="302.0" y="136" fill="#34D399" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">7.54 ms</text>
+<rect x="810" y="109" width="64" height="24" rx="12" fill="#0B3B2E" stroke="#14532D" stroke-width="1"/>
+<text x="842" y="125" fill="#34D399" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">183.8x</text>
+<rect x="28" y="158" width="864" height="52" rx="8" fill="#111C33"/>
+<text x="40" y="182" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">display.info (pre-opt vs v0.6.0)</text>
+<text x="40" y="198" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">vs v0.5.0 USB (lower is better)</text>
+<rect x="290" y="167" width="440.0" height="15" rx="4" fill="#64748B"/>
+<text x="738.0" y="179" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">117.40 ms</text>
+<rect x="290" y="186" width="19.2" height="15" rx="4" fill="url(#greenGrad)"/>
+<text x="317.2" y="198" fill="#34D399" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">5.13 ms</text>
+<rect x="810" y="171" width="64" height="24" rx="12" fill="#0B3B2E" stroke="#14532D" stroke-width="1"/>
+<text x="842" y="187" fill="#34D399" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">22.9x</text>
+<rect x="28" y="220" width="864" height="52" rx="8" fill="#111C33"/>
+<text x="40" y="244" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Transport Ping (p50)</text>
+<text x="40" y="260" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">vs Legacy WDA (lower is better)</text>
+<rect x="290" y="229" width="440.0" height="15" rx="4" fill="#64748B"/>
+<text x="738.0" y="241" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">47.68 ms</text>
+<rect x="290" y="248" width="4.0" height="15" rx="4" fill="url(#greenGrad)"/>
+<text x="302.0" y="260" fill="#34D399" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">0.28 ms</text>
+<rect x="810" y="233" width="64" height="24" rx="12" fill="#0B3B2E" stroke="#14532D" stroke-width="1"/>
+<text x="842" y="249" fill="#34D399" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">170.3x</text>
+<rect x="28" y="282" width="864" height="52" rx="8" fill="#111C33"/>
+<text x="40" y="306" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">ui.tree (p50, bounded AX + OCR)</text>
+<text x="40" y="322" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">vs Legacy WDA (lower is better)</text>
+<rect x="290" y="291" width="440.0" height="15" rx="4" fill="#64748B"/>
+<text x="738.0" y="303" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">863.72 ms</text>
+<rect x="290" y="310" width="58.4" height="15" rx="4" fill="url(#greenGrad)"/>
+<text x="356.4" y="322" fill="#34D399" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">114.68 ms</text>
+<rect x="810" y="295" width="64" height="24" rx="12" fill="#0B3B2E" stroke="#14532D" stroke-width="1"/>
+<text x="842" y="311" fill="#34D399" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">7.5x</text>
+<rect x="28" y="344" width="864" height="52" rx="8" fill="#111C33"/>
+<text x="40" y="368" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">20-Tap Burst Throughput (TPS)</text>
+<text x="40" y="384" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">vs Seq. 5-tap* (higher is better)</text>
+<rect x="290" y="353" width="56.3" height="15" rx="4" fill="#64748B"/>
+<text x="354.3" y="365" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">4.64 TPS</text>
+<rect x="290" y="372" width="440.0" height="15" rx="4" fill="url(#greenGrad)"/>
+<text x="738.0" y="384" fill="#34D399" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">36.25 TPS</text>
+<rect x="810" y="357" width="64" height="24" rx="12" fill="#0B3B2E" stroke="#14532D" stroke-width="1"/>
+<text x="842" y="373" fill="#34D399" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">7.8x</text>
+<line x1="36" y1="428" x2="884" y2="428" stroke="#24344F" stroke-width="1"/>
+<text x="36" y="450" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">*Cross-device caveat: Legacy WDA baseline ran on iPhone 17 Pro Sim (iOS 26.4.1). Seq. 5-tap ref = 4.64 TPS. Real USB iOS 26.6 burst = 36.25 TPS; iOS 27.0.1 slots online (no microbench yet).</text>
+<text x="884" y="450" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" text-anchor="end">duzz-ai/ddp-bench</text>
+</svg>

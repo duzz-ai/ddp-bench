@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-label="10-Arena Autonomous Agent Speedrun — v2.1-fair Audited (N = 4 Paired Trials)">
+<defs>
+  <linearGradient id="ddpGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#06B6D4"/>
+    <stop offset="100%" stop-color="#22D3EE"/>
+  </linearGradient>
+  <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#10B981"/>
+    <stop offset="100%" stop-color="#34D399"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="960" height="620" rx="16" fill="#0F172A"/>
+<rect x="1" y="1" width="958" height="618" rx="15" fill="none" stroke="#24344F" stroke-width="1.5"/>
+<text x="36" y="42" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700">10-Arena Autonomous Agent Speedrun — v2.1-fair Audited (N = 4 Paired Trials)</text>
+<text x="36" y="66" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Pixel 8a &amp; Galaxy A36 (Android 17) — Appium 3.8.0 / uiautomator2@8.7.0 (no short-circuits) vs duzz-device/2 v0.4.0</text>
+<rect x="36" y="88" width="284" height="82" rx="10" fill="#111C33" stroke="#24344F" stroke-width="1"/>
+<text x="52" y="110" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">E2E Speedrun Wall (p50)</text>
+<text x="52" y="138" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">29.78 s vs 60.08 s</text>
+<text x="52" y="157" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">2.02x faster  |  5.4x lower std</text>
+<rect x="338" y="88" width="284" height="82" rx="10" fill="#111C33" stroke="#24344F" stroke-width="1"/>
+<text x="354" y="110" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">UI Tree Tokens (mean)</text>
+<text x="354" y="138" fill="#34D399" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">52.4k vs 110.3k tok</text>
+<text x="354" y="157" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">-52.5% LLM context bytes</text>
+<rect x="640" y="88" width="284" height="82" rx="10" fill="#111C33" stroke="#24344F" stroke-width="1"/>
+<text x="656" y="110" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">canvas_charge (12 rounds)</text>
+<text x="656" y="138" fill="#F59E0B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">100% vs 0%</text>
+<text x="656" y="157" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Appium ~700 ms shot RTT overshoots</text>
+<text x="36" y="202" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Per-Arena Wall Time (p50 ms, Lower Is Better — Shared 0–20s Linear Axis)</text>
+<rect x="650" y="191" width="12" height="12" rx="3" fill="#64748B"/>
+<text x="668" y="202" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Fair Appium 3.8.0 (9/10 p50)</text>
+<rect x="836" y="191" width="12" height="12" rx="3" fill="url(#ddpGrad)"/>
+<text x="854" y="202" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">DDP2 (10/10 p50)</text>
+<line x1="226.0" y1="216" x2="226.0" y2="558" stroke="#1E2D47" stroke-width="1"/>
+<text x="226.0" y="574" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">0s</text>
+<line x1="379.5" y1="216" x2="379.5" y2="558" stroke="#1E2D47" stroke-width="1"/>
+<text x="379.5" y="574" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">5s</text>
+<line x1="533.0" y1="216" x2="533.0" y2="558" stroke="#1E2D47" stroke-width="1"/>
+<text x="533.0" y="574" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">10s</text>
+<line x1="686.5" y1="216" x2="686.5" y2="558" stroke="#1E2D47" stroke-width="1"/>
+<text x="686.5" y="574" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">15s</text>
+<line x1="840.0" y1="216" x2="840.0" y2="558" stroke="#1E2D47" stroke-width="1"/>
+<text x="840.0" y="574" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">20s</text>
+<text x="36" y="237" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">tap_accuracy (DDP2 75%)</text>
+<rect x="226" y="223" width="37.1" height="11" rx="3" fill="#64748B"/>
+<rect x="226" y="236" width="7.9" height="11" rx="3" fill="url(#ddpGrad)"/>
+<text x="852" y="233" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">1,209 ms</text>
+<text x="852" y="246" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">257 ms</text>
+<text x="36" y="271" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">slingshot</text>
+<rect x="226" y="257" width="45.6" height="11" rx="3" fill="#64748B"/>
+<rect x="226" y="270" width="9.8" height="11" rx="3" fill="url(#ddpGrad)"/>
+<text x="852" y="267" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">1,485 ms</text>
+<text x="852" y="280" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">318 ms</text>
+<text x="36" y="305" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">chord_multitouch</text>
+<rect x="226" y="291" width="17.5" height="11" rx="3" fill="#64748B"/>
+<rect x="226" y="304" width="17.7" height="11" rx="3" fill="url(#ddpGrad)"/>
+<text x="852" y="301" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">570 ms</text>
+<text x="852" y="314" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">578 ms</text>
+<text x="36" y="339" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">burst_curve</text>
+<rect x="226" y="325" width="87.4" height="11" rx="3" fill="#64748B"/>
+<rect x="226" y="338" width="22.1" height="11" rx="3" fill="url(#ddpGrad)"/>
+<text x="852" y="335" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">2,848 ms</text>
+<text x="852" y="348" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">721 ms</text>
+<text x="36" y="373" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">log_storm</text>
+<rect x="226" y="359" width="95.6" height="11" rx="3" fill="#64748B"/>
+<rect x="226" y="372" width="84.2" height="11" rx="3" fill="url(#ddpGrad)"/>
+<text x="852" y="369" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">3,113 ms</text>
+<text x="852" y="382" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">2,743 ms</text>
+<text x="36" y="407" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">reaction_tree</text>
+<rect x="226" y="393" width="74.6" height="11" rx="3" fill="#64748B"/>
+<rect x="226" y="406" width="21.7" height="11" rx="3" fill="url(#ddpGrad)"/>
+<text x="852" y="403" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">2,430 ms</text>
+<text x="852" y="416" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">708 ms</text>
+<text x="36" y="441" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">inputs_full</text>
+<rect x="226" y="427" width="586.5" height="11" rx="3" fill="#64748B"/>
+<rect x="226" y="440" width="292.4" height="11" rx="3" fill="url(#ddpGrad)"/>
+<text x="852" y="437" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">19,104 ms</text>
+<text x="852" y="450" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">9,525 ms</text>
+<text x="36" y="475" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">moving_target</text>
+<rect x="226" y="461" width="322.9" height="11" rx="3" fill="#64748B"/>
+<rect x="226" y="474" width="61.2" height="11" rx="3" fill="url(#ddpGrad)"/>
+<text x="852" y="471" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">10,518 ms</text>
+<text x="852" y="484" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">1,995 ms</text>
+<text x="36" y="509" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">observability</text>
+<rect x="226" y="495" width="53.1" height="11" rx="3" fill="#64748B"/>
+<rect x="226" y="508" width="30.7" height="11" rx="3" fill="url(#ddpGrad)"/>
+<text x="852" y="505" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">1,728 ms</text>
+<text x="852" y="518" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">999 ms</text>
+<text x="36" y="543" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">canvas_charge (0% pass)</text>
+<rect x="226" y="529" width="287.9" height="11" rx="3" fill="#F87171"/>
+<rect x="226" y="542" width="187.7" height="11" rx="3" fill="url(#ddpGrad)"/>
+<text x="852" y="539" fill="#F87171" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">9,377 ms</text>
+<text x="852" y="552" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">6,113 ms</text>
+<line x1="36" y1="578" x2="924" y2="578" stroke="#24344F" stroke-width="1"/>
+<text x="36" y="600" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Loopback Appium :4723 passes log_storm (WS), slingshot (split /actions), static 6-ptr chord (cross-turn fails HTTP 400). Mean passed: DDP2 9.75 vs Appium 9.00. Seed 20260412.</text>
+<text x="924" y="600" fill="#22D3EE" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" text-anchor="end">duzz-ai/ddp-bench</text>
+</svg>
