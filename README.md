@@ -1,7 +1,7 @@
 # ddp-bench — Reproducible Mobile & Browser Agent Benchmark (`DDP2` vs Appium `3.8.0`, `v2.1-fair`)
 
 [![Bench Suite](https://img.shields.io/badge/Suite-duzz--bench%20v2.0%20%2F%20v2.1--fair-06B6D4)](METHODOLOGY.md)
-[![Protocol](https://img.shields.io/badge/Protocol-duzz--device%2F2-22D3EE)](https://duzz.ai/mcp)
+[![Protocol](https://img.shields.io/badge/Protocol-duzz--device%2F2-22D3EE)](https://duzz.ai/benchmarks)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Verified, fair-play multi-platform benchmarks comparing `duzz-device/2` (DDP2 — powering the Duzz MCP Server for Claude Code, Cursor, Codex & Antigravity; No Mac/Xcode, Zero ADB, Cloud Windows GPU Desktop MCP) against best-case loopback Appium `3.8.0` (`127.0.0.1:4723`, `uiautomator2@8.7.0`, `server v10.6.6`), WDA/XCUITest, and WebDriver/CDP — complete with methodology, machine-readable JSON data, SVG charts, and explicit caveats.**
@@ -101,6 +101,11 @@ python3 -m json.tool data/benchmarks.json > /dev/null
 ```
 
 See [`METHODOLOGY.md`](METHODOLOGY.md) for the full `duzz-bench` v2.0.0 10-arena spec and audit trail, and [`data/benchmarks.json`](data/benchmarks.json) for the machine-readable dataset.
+
+## Related Links
+
+- **Live Benchmarks Page:** [duzz.ai/benchmarks](https://duzz.ai/benchmarks) · **Appium Comparison:** [duzz.ai/vs/appium](https://duzz.ai/vs/appium)
+- **Duzz Devices MCP Hub:** [duzz.ai/devices-mcp](https://duzz.ai/devices-mcp) · **Legal:** [Security](https://duzz.ai/security) · [Privacy Policy](https://duzz.ai/privacy-policy) · [Terms of Use](https://duzz.ai/terms-of-use)
 
 ## License
 
