@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ddp-bench — Interactive Mobile, Browser &amp; Runtime Benchmark Explorer</title>
+<meta name="description" content="Reproducible, audited benchmarks comparing duzz-device/2 (DDP2) against best-case loopback Appium 3.8.0, WDA/XCUITest, and WebDriver/CDP — with full raw JSON/CSV and honest caveats.">
+<style>
+:root {
+  --bg: #0b1120;
+  --bg-subtle: #0f172a;
+  --surface: #111c33;
+  --surface-hover: #172542;
+  --border: #22324d;
+  --border-strong: #32476b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --accent: #22d3ee;
+  --accent-strong: #06b6d4;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --green: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.12);
+  --baseline: #64748b;
+  --baseline-text: #cbd5e1;
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.12);
+  --bad: #f87171;
+  --bad-soft: rgba(248, 113, 113, 0.14);
+  --grid: #1e2d47;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  --radius: 12px;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-subtle: #f1f5f9;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --accent: #0891b2;
+  --accent-strong: #0e7490;
+  --accent-soft: rgba(8, 145, 178, 0.10);
+  --green: #059669;
+  --green-soft: rgba(5, 150, 105, 0.10);
+  --baseline: #94a3b8;
+  --baseline-text: #475569;
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.10);
+  --bad: #dc2626;
+  --bad-soft: rgba(220, 38, 38, 0.10);
+  --grid: #e2e8f0;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.brand-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.08s;
+  text-decoration: none;
+}
+
+.btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  text-decoration: none;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  border-color: var(--accent);
+}
+
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.hero {
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 920px;
+  font-size: 14px;
+}
+
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.meta-strip span strong { color: var(--text-muted); font-weight: 600; }
+
+.tabs-wrap {
+  position: sticky;
+  top: 57px;
+  z-index: 40;
+  background: var(--bg);
+  padding: 8px 0 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+
+.tab {
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.kpi-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.kpi-value.green { color: var(--green); }
+.kpi-value.warn { color: var(--warn); }
+.kpi-value.neutral { color: var(--text); }
+
+.kpi-sub {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.banner {
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.banner-warn {
+  background: var(--warn-soft);
+  border-color: color-mix(in srgb, var(--warn) 38%, transparent);
+}
+
+.banner-info {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.banner strong { color: var(--text); }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.panel-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.seg {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.seg button {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.seg button.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+}
+
+select.ctrl-select {
+  background: var(--bg-subtle);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.svg-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.chart-svg {
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+  display: block;
+}
+
+.bar-row {
+  cursor: pointer;
+  transition: opacity 0.12s;
+}
+
+.bar-row:hover .row-bg,
+.bar-row.selected .row-bg {
+  fill: var(--surface-hover);
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.detail-strip {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+
+.detail-strip code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+th, td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--bg-subtle);
+}
+
+tr:hover td { background: color-mix(in srgb, var(--surface-hover) 55%, transparent); }
+
+.mono { font-family: var(--font-mono); }
+.num { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+
+.pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill-cyan { background: var(--accent-soft); color: var(--accent); }
+.pill-green { background: var(--green-soft); color: var(--green); }
+.pill-warn { background: var(--warn-soft); color: var(--warn); }
+.pill-bad { background: var(--bad-soft); color: var(--bad); }
+.pill-muted { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.caveats-section {
+  margin-top: 28px;
+}
+
+details.caveat-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+details.caveat-item summary {
+  padding: 12px 15px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+details.caveat-item summary::-webkit-details-marker { display: none; }
+
+details.caveat-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+details.caveat-item[open] summary::after { content: "−"; }
+
+details.caveat-item .caveat-body {
+  padding: 0 15px 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+details.caveat-item .caveat-body code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--bg-subtle);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--text);
+}
+
+.bibtex-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--text-muted);
+  margin: 10px 0 0;
+}
+
+footer {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.18s, transform 0.18s;
+  z-index: 100;
+}
+
+.toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 640px) {
+  .topbar-inner { padding: 10px 14px; }
+  .container { padding: 16px 14px 48px; }
+  .panel { padding: 14px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="21" height="21" rx="6" stroke="currentColor" stroke-width="1.6" opacity="0.35"/>
+        <path d="M6.5 15.5V9.5M10.5 15.5V6.5M14.5 15.5V11M18.5 15.5V8" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>ddp-bench</span>
+      <span class="brand-badge">v2.1-fair</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-dl-json" type="button" title="Download full verified benchmarks.json">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download JSON
+      </button>
+      <button class="btn btn-primary" id="btn-dl-csv" type="button" title="Download research-ready benchmarks.csv">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download CSV
+      </button>
+      <a class="btn" href="#caveats">Caveats</a>
+      <a class="btn" href="https://github.com/duzz-ai/ddp-bench" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn" id="btn-theme" type="button" aria-label="Toggle dark or light theme">
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Light</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Interactive Agent Protocol Benchmark Explorer</h1>
+    <p>
+      Audited, deterministic hardware &amp; browser benchmarks comparing <strong>duzz-device/2 (DDP2)</strong> against best-case loopback <strong>Appium 3.8.0</strong> (<code>127.0.0.1:4723</code>, zero WAN/TLS), WDA/XCUITest, and WebDriver/CDP — measured with on-device kernel timestamps and zero hidden caveats.
+    </p>
+    <div class="meta-strip">
+      <span><strong>Suite:</strong> duzz-bench v2.0 / v2.1-fair</span>
+      <span><strong>Seed:</strong> 20260412</span>
+      <span><strong>FNV-1a:</strong> 73db61eb</span>
+      <span><strong>Baseline:</strong> Appium 3.8.0 / uiautomator2@8.7.0 / server v10.6.6</span>
+      <span><strong>Zero CDN / Zero External JS</strong></span>
+    </div>
+  </section>
+
+  <div class="tabs-wrap">
+    <nav class="tabs" role="tablist" aria-label="Benchmark categories" id="tablist">
+      <button class="tab" role="tab" data-tab="speedrun" aria-selected="true" type="button">10-Arena v2.1-fair</button>
+      <button class="tab" role="tab" data-tab="android-fleet" aria-selected="false" type="button">10-Phone Android Fleet</button>
+      <button class="tab" role="tab" data-tab="pixel-6a" aria-selected="false" type="button">Single Pixel 6a (v0.3.0)</button>
+      <button class="tab" role="tab" data-tab="ios" aria-selected="false" type="button">Real USB iPhone 16 Pro (iOS 26.6)</button>
+      <button class="tab" role="tab" data-tab="chrome" aria-selected="false" type="button">Chrome 156 / 159</button>
+      <button class="tab" role="tab" data-tab="windows-gpu" aria-selected="false" type="button">Windows Tesla T4 GPU</button>
+      <button class="tab" role="tab" data-tab="microbench" aria-selected="false" type="button">Runtime Microbenchmarks</button>
+    </nav>
+  </div>
+
+  <div id="view-root" aria-live="polite"></div>
+
+  <section class="caveats-section" id="caveats">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Honest Caveats, Threats to Validity &amp; Methodology</h2>
+          <p class="panel-sub">Every nuance, cross-target boundary, and fairness fix disclosed up front — click any item to expand.</p>
+        </div>
+        <div class="controls">
+          <button class="btn" id="btn-expand-all" type="button">Expand All</button>
+          <button class="btn" id="btn-copy-bibtex" type="button">Copy BibTeX</button>
+        </div>
+      </div>
+
+      <details class="caveat-item" open>
+        <summary>1. Best-case loopback Appium 3.8.0 (127.0.0.1:4723) baseline</summary>
+        <div class="caveat-body">
+          All controlled Android single-phone, 10-phone fleet, and <code>v2.1-fair</code> Appium comparisons ran against <strong>local loopback Appium 3.8.0</strong> (<code>127.0.0.1:4723</code>, <code>uiautomator2@8.7.0</code>, <code>appium-uiautomator2-server v10.6.6</code>) with zero WAN or TLS hop overhead. This is intentionally favorable to Appium and conservatively understates latency differences over real cloud/WAN deployments.
+        </div>
+      </details>
+
+      <details class="caveat-item">
+        <summary>2. Anti-conflation: Single Pixel 6a v0.3.0 (3.82 ms) vs 10-Phone Fleet v0.2.0 (218.53 / 522.67 ms)</summary>
+        <div class="caveat-body">
+          <strong>Never mix these two testbeds:</strong> <code>3.82 ms</code> p50 (<code>3.16 ms</code> min) vs <code>2,144.0 ms</code> Appium (<code>561×</code>) is a <strong>single Google Pixel 6a (Android 16) <code>v0.3.0</code></strong> measurement. The <strong>10-phone parallel fleet (<code>v0.2.0</code>)</strong> measured <code>218.53 ms</code> hot attach (<code>10.07×</code>) and <code>522.67 ms</code> cold push+boot+attach (<code>4.21×</code>) vs Appium <code>2,199.98 ms</code> p50. Zero-hold tap <code>4.21 ms</code> vs <code>66.36 ms</code> (<code>15.76×</code>) is from the 10-phone fleet.
+        </div>
+      </details>
+
+      <details class="caveat-item">
+        <summary>3. v2.1-fair Audit Nuances: tap_accuracy (75% vs 100%), slingshot, chord_multitouch, log_storm &amp; canvas_charge</summary>
+        <div class="caveat-body">
+          <ul style="margin:0;padding-left:18px;">
+            <li><strong><code>tap_accuracy</code>:</strong> DDP2 passed <strong>75%</strong> (<code>3/4</code>; 1 Galaxy A36 miss) while Appium passed <strong>100%</strong> (<code>4/4</code>). DDP2 remained <code>4.70×</code> faster (<code>256.9 ms</code> vs <code>1,209.2 ms</code>) with <code>10.4×</code> lower delivery delta (<code>2.12 ms</code> vs <code>22.00 ms</code>). Overall <code>v2.1-fair</code> mean passed is <code>9.75 ± 0.50</code> (p50 <code>10.0/10</code>) vs Appium <code>9.00 ± 0.00</code> (p50 <code>9.0/10</code>).</li>
+            <li><strong><code>slingshot</code>:</strong> Appium passes (<code>100%</code>) via split <code>/actions</code> (<code>pointerDown → GET /screenshot → pointerMove + pointerUp</code>) in <code>1,484.9 ms</code> (<code>10.6–11.3 px</code> err) vs DDP2 <code>318.5 ms</code> (<code>0.0 px</code> err, <code>4.66×</code>). Appium <code>DELETE /actions</code> does not auto-release a stuck pointer if a client crashes mid-hold.</li>
+            <li><strong><code>chord_multitouch</code>:</strong> Appium passes (<code>100%</code>, <code>570.0 ms</code>) with a <strong>static 6-pointer single <code>/actions</code> call</strong>, but <strong>cross-request holds and 2-finger sequential re-taps fail HTTP <code>400</code></strong> in <code>uiautomator2-server v10.6.6</code>.</li>
+            <li><strong><code>log_storm</code>:</strong> Appium's <code>33.72%</code> log loss in <code>v1.0</code> only occurs on a <strong>single post-storm <code>POST /se/log</code> read</strong> (10,000-entry ring buffer cap). With WebSocket <code>mobile: startLogsBroadcast</code> enabled in <code>v2.1-fair</code>, both Appium and DDP2 capture <code>15,000/15,000</code> (<code>100%</code>) — DDP2's edge is built-in push plus <code>8.6×</code> lower storm tap delta (<code>2.2 ms</code> vs <code>18.9 ms</code>).</li>
+            <li><strong><code>canvas_charge</code>:</strong> Even with split <code>/actions</code>, Appium's <code>~700 ms</code> <code>GET /screenshot</code> RTT overshot the <code>70–85%</code> sweet spot on <code>9/12</code> rounds (<code>0%</code> arena pass vs DDP2 <code>100%</code>, <code>12/12</code> rounds).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="caveat-item">
+        <summary>4. iOS Cross-Target Baseline (iOS 26.6 vs Simulator 26.4.1) &amp; iOS 27.0.1 Online-Only Status</summary>
+        <div class="caveat-body">
+          Native Swift zero-WDA daemon <code>v0.5.0</code>/<code>v0.6.0</code> numbers were measured on a <strong>real physical USB iPhone 16 Pro (<code>iOS 26.6</code>)</strong> with <code>0</code> WDA control calls, whereas the legacy Appium <code>3.9.1</code> / WDA <code>16.17.7</code> baseline ran on <strong>iPhone 17 Pro Simulator (<code>iOS 26.4.1</code>)</strong>. Same-target Simulator comparisons are reported separately (<code>26.76 ms</code> native <code>ui.tree</code> vs <code>863.72 ms</code> WDA = <code>31×</code>; <code>89.23 TPS</code> burst). On <strong>iOS <code>27.0.1</code></strong>, <code>3/3</code> Linux CoreDevice slots (<code>iPhone 16 Pro</code>, <code>iPhone Air</code>, plus <code>iPad mini A17 Pro</code> on <code>iOS 26.1</code>) are verified online and healthy with zero regressions — <strong>no separate iOS <code>27.0.1</code> latency microbenchmarks are published yet</strong>.
+        </div>
+      </details>
+
+      <details class="caveat-item">
+        <summary>5. Windows GPU Desktop: Tesla T4 Live E2E vs L4 Template-Only &amp; Serverless Boot</summary>
+        <div class="caveat-body">
+          Live end-to-end verification (<code>PASSED</code>, <code>3/3</code> checkpoints, <code>2m 45s</code> wall / <code>160.8 s</code> replay, hardware VK+scancode chords, DXGI <code>ddagrab</code> + <code>h264_nvenc</code>) ran on <strong>Windows Server 2022 + NVIDIA Tesla T4</strong>; the ephemeral T4 VM and firewall rule were deleted immediately afterward. <strong>NVIDIA L4</strong> is supported in serverless cloud IaC templates only (no live L4 E2E run recorded). All <code>17/17</code> cloud farm GPU VMs sit <code>TERMINATED</code> at <code>$0.00/hr</code> idle (<code>zero_idle_compliant: true</code>). GCE <code>instances.suspend/resume</code> (<code>~7–12.5 s</code>) is CPU+KVM-only; GPU cold boot takes <code>~35–59 s</code>. No Appium-desktop head-to-head comparison is claimed.
+        </div>
+      </details>
+
+      <details class="caveat-item">
+        <summary>6. Local CPU Microbenchmarks vs Live Cloud Telemetry</summary>
+        <div class="caveat-body">
+          <code>damage_settle</code> (<code>289.7 µs</code> / <code>3,452 fps</code> equivalent), declarative capability policy evaluation (<code>94.7 ns/eval</code> over <code>200,000</code> trials), CMAF segment muxing (<code>32 µs</code>), and local arm64 QuickJS (<code>81 µs</code> startup) are <strong>local release CPU microbenchmarks</strong>, not end-to-end streaming frame rates or WAN RTTs. Live cloud production numbers are paired alongside them (e.g., Cloud Linux GKE QuickJS <code>298 µs</code> startup, live HTTP <code>POST /v1/script</code> <code>23.00 ms</code> HTTP / <code>5.554 ms</code> JS exec, live filtered <code>GET /v1/ui-tree?query=</code> <code>18.0 ms</code> vs <code>91.3 ms</code> full).
+        </div>
+      </details>
+
+      <details class="caveat-item">
+        <summary>7. Deterministic Anti-Cheat Protocol &amp; BibTeX Citation</summary>
+        <div class="caveat-body">
+          Every <code>duzz-bench v2.0 / v2.1-fair</code> run uses deterministic seed <code>20260412</code> (cross-platform FNV-1a checksum <code>73db61eb</code>), distinct per-run cryptographic nonces, and genuine OS/kernel input timestamps (<code>MotionEvent.getEventTime()</code>, <code>PointerEvent</code> / <code>performance.now()</code>, <code>UITouch</code> / <code>CACurrentMediaTime()</code>). See <a href="https://github.com/duzz-ai/ddp-bench/blob/main/METHODOLOGY.md" target="_blank" rel="noopener">METHODOLOGY.md</a>.
+<pre class="bibtex-box" id="bibtex-source">@misc{duzz2026ddpbench,
+  title        = {ddp-bench: Reproducible Multi-Platform Agent Benchmark Suite (duzz-device/2 vs Appium 3.8.0, v2.1-fair)},
+  author       = {{DUZZ AI}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/duzz-ai/ddp-bench}},
+  note         = {Interactive Explorer: https://duzz-ai.github.io/ddp-bench/ (Seed 20260412, FNV-1a 73db61eb)}
+}</pre>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div>MIT License · Public-safe aggregate dataset · Zero internal implementation code or customer identifiers</div>
+    <div class="footer-links">
+      <a href="https://github.com/duzz-ai/ddp-bench" target="_blank" rel="noopener">duzz-ai/ddp-bench</a>
+      <a href="https://github.com/duzz-ai/duzz-mcp" target="_blank" rel="noopener">duzz-ai/duzz-mcp</a>
+      <a href="https://duzz.ai/benchmarks" target="_blank" rel="noopener">duzz.ai/benchmarks</a>
+      <a href="https://duzz.ai/vs/appium" target="_blank" rel="noopener">duzz.ai/vs/appium</a>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="fallback-data" type="application/json">
+{
+  "schema_version": "1.1.0",
+  "suite": "duzz-bench v2.0 / v2.1-fair",
+  "protocol": "duzz-device/2 (DDP2)",
+  "generated_from": "Verified hardware and cloud runtime measurements (public-safe aggregate export; no customer identifiers, hostnames, serials, internal paths, or commit metadata).",
+  "android_fleet_v1": {
+    "description": "10 real Android phones (Android 13, 16, and 17; Samsung and Google Pixel) executed in parallel (68.83 s wall). Baseline is best-case loopback Appium 3.8.0 (127.0.0.1:4723, zero WAN/TLS).",
+    "device_count": 10,
+    "script_version": "v1.0-fleet",
+    "metrics": {
+      "cold_attach_ms_p50": { "appium": 2199.98, "appium_p95": 2690.20, "ddp2_hot": 218.53, "ddp2_cold": 522.67, "speedup_hot": 10.07, "speedup_cold": 4.21 },
+      "ping_ms_p50": { "ddp2": 1.91 },
+      "tap_0ms_ms_p50": { "appium": 66.36, "appium_p95": 102.97, "ddp2": 4.21, "ddp2_p95": 8.69, "speedup": 15.76 },
+      "tap_35ms_ms_p50": { "appium": 90.61, "ddp2": 44.05, "speedup": 2.06, "appium_delivery_delta_ms": 17.9, "ddp2_delivery_delta_ms": 1.9, "jitter_reduction": 9.4, "ddp2_spatial_err_px": 0.02 },
+      "unicode_input_ms_p50": { "appium": 581.58, "ddp2": 14.87, "speedup": 39.11 },
+      "reaction_tree_ms_p50": { "appium": 186.5, "ddp2": 46.0, "speedup": 4.05 },
+      "storm_tap_ms_p50": { "appium": 82.31, "ddp2": 47.67, "speedup": 1.73 },
+      "burst_20_tap_tps_p50": { "appium": 17.74, "appium_wall_ms": 1136.26, "ddp2": 62.30, "ddp2_wall_ms": 316.50, "speedup": 3.51 },
+      "sine_curve_500ms_hz_p50": { "appium": 86.03, "appium_wall_ms": 1284.80, "ddp2": 221.56, "ddp2_wall_ms": 506.70, "speedup": 2.58, "android_17_appium_min_hz": 33.51, "android_17_ddp2_hz_range": [219.1, 221.6], "android_17_speedup": 6.5 },
+      "scroll_item_42_ms_p50": { "appium": 11823.18, "ddp2": 5518.68, "speedup": 2.14 },
+      "log_storm_150k_single_read": { "appium_captured": 99415, "appium_dropped_pct": 33.72, "appium_drain_ms_p50": 11.80, "ddp2_captured": 150000, "ddp2_dropped_pct": 0.0, "ddp2_drain_ms_p50": 0.237, "drain_speedup": 49.8, "caveat": "Single post-storm POST /se/log hits Appium's 10k ring cap. Streaming via mobile: startLogsBroadcast WS achieves 100% capture (see speedrun_v21_fair)." }
+    }
+  },
+  "single_device_pixel_6a_v030": {
+    "description": "Separate single-device v0.3.0 hillclimb on Google Pixel 6a (Android 16). NOT a 10-phone fleet number (10-phone fleet v0.2.0 attach is 218.53 ms hot / 522.67 ms cold).",
+    "device": "Google Pixel 6a (Android 16)",
+    "ddp2_version": "duzz-device/2 v0.3.0",
+    "hello_attach_ms_p50": { "appium": 2144.0, "ddp2": 3.82, "ddp2_min": 3.16, "speedup": 561 },
+    "ui_tree_ms_p50": 5.52,
+    "ui_tree_ms_min": 3.51,
+    "ui_tree_nodes": 64,
+    "display_info_ms_p50": 0.81,
+    "ping_ms_p50": 0.67,
+    "ui_wait_for_detect_ms": 18.0
+  },
+  "speedrun_v21_fair": {
+    "description": "10-arena paired full-loop autonomous agent speedrun (N=4 trials per driver across Google Pixel 8a and Samsung Galaxy A36 5G, Android 17). All supports_* short-circuits removed from Appium.",
+    "script_version": "v2.1-fair",
+    "seed": 20260412,
+    "fnv1a_checksum": "73db61eb",
+    "trials_per_driver": 4,
+    "appium_stack": { "server": "3.8.0", "driver": "uiautomator2@8.7.0", "uiautomator2_server_apk": "v10.6.6" },
+    "ddp2_version": "duzz-device/2 v0.4.0",
+    "summary": {
+      "speedrun_wall_s_p50": { "appium": 60.08, "ddp2": 29.78, "speedup": 2.02 },
+      "speedrun_wall_s_mean_std": { "appium_mean": 60.56, "appium_std": 5.15, "ddp2_mean": 29.81, "ddp2_std": 0.95 },
+      "speedrun_wall_s_ci95": { "appium": [52.36, 68.76], "ddp2": [28.30, 31.32] },
+      "cold_attach_ms_p50": { "appium": 2283.63, "ddp2": 530.39, "speedup": 4.31 },
+      "arenas_passed_p50": { "appium": 9.0, "ddp2": 10.0 },
+      "arenas_passed_mean_std": { "appium_mean": 9.00, "appium_std": 0.00, "ddp2_mean": 9.75, "ddp2_std": 0.50 },
+      "ui_tree_payload_bytes_mean": { "appium": 441046, "ddp2": 209702, "reduction_pct": 52.45 },
+      "ui_tree_est_tokens_mean": { "appium": 110262, "ddp2": 52427, "reduction_pct": 52.45 },
+      "total_rpc_calls_mean": { "appium": 132.5, "ddp2": 97.0 },
+      "log_storm_capture_pct_p50": { "appium_ws_broadcast": 100.0, "ddp2": 100.0 },
+      "storm_tap_delta_ms_p50": { "appium": 18.9, "ddp2": 2.2 },
+      "observability_signals_p50": { "appium": 3, "ddp2": 3 },
+      "canvas_charge_arena_pass_pct": { "appium": 0.0, "appium_rounds": "3/12", "ddp2": 100.0, "ddp2_rounds": "12/12" }
+    },
+    "per_arena_wall_ms_p50": [
+      { "arena": "tap_accuracy", "appium_ms": 1209.2, "ddp2_ms": 256.9, "appium_pass_pct": 100, "ddp2_pass_pct": 75, "detail": "Delivery delta p50: 2.12 ms vs 22.00 ms (10.4x lower)", "note": "3/4 DDP2 trials passed (1 Galaxy A36 miss); Appium 4/4 (100%). Disclosed explicitly." },
+      { "arena": "slingshot", "appium_ms": 1484.9, "ddp2_ms": 318.5, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "detail": "Spatial err: 0.0 px vs 10.6-11.3 px", "note": "Appium split /actions passes (4.66x slower); DELETE /actions does not auto-release stuck pointer on crash." },
+      { "arena": "chord_multitouch", "appium_ms": 570.0, "ddp2_ms": 577.6, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "detail": "Static 6-pointer parity; stateful cross-turn fails on Appium", "note": "Appium passes static 6-ptr single /actions; cross-request holds & 2-finger sequential re-tap fail HTTP 400 in uiautomator2-server v10.6.6." },
+      { "arena": "burst_curve", "appium_ms": 2848.0, "ddp2_ms": 721.2, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "detail": "124.6 TPS / 207.9 Hz vs 14.5 TPS / 84.8 Hz (8.6x TPS, 2.45x Hz)" },
+      { "arena": "log_storm", "appium_ms": 3113.2, "ddp2_ms": 2742.9, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "detail": "15,000/15,000 parity; storm tap delta 2.2 ms vs 18.9 ms (8.6x)", "note": "Both capture 15,000/15,000 with Appium WS mobile: startLogsBroadcast enabled." },
+      { "arena": "reaction_tree", "appium_ms": 2430.1, "ddp2_ms": 708.2, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "detail": "Reaction time p50: 40.0 ms vs 682.0 ms (17.1x faster)" },
+      { "arena": "inputs_full", "appium_ms": 19103.6, "ddp2_ms": 9525.0, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "detail": "Unicode, clear, 60-item scroll, double-tap, long-press, pinch (2.01x)" },
+      { "arena": "moving_target", "appium_ms": 10518.1, "ddp2_ms": 1995.1, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "detail": "Lag p50: 63.2 ms vs 84.2 ms (5.27x faster wall)", "note": "Matched 8 tries with 2-frame velocity + wall-bounce prediction." },
+      { "arena": "observability", "appium_ms": 1728.4, "ddp2_ms": 998.9, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "detail": "3/3 non-vision signals captured (http_500, exception, 600 ms jank)" },
+      { "arena": "canvas_charge", "appium_ms": 9376.6, "ddp2_ms": 6112.8, "appium_pass_pct": 0, "ddp2_pass_pct": 100, "detail": "12/12 rounds (75.15-78.59%) vs 3/12 rounds (9/12 overshot)", "note": "Appium ~700 ms GET /screenshot RTT overshoots the 70-85% sweet spot on 9/12 rounds." }
+    ]
+  },
+  "ios_real_iphone": {
+    "description": "Real physical USB iPhone 16 Pro (iOS 26.6, zero-WDA native Swift daemon v0.5.0 -> v0.6.0 via pure-asyncio USB forwarding) compared against legacy Appium 3.9.1 / WDA 16.17.7 baseline measured on iPhone 17 Pro Simulator (iOS 26.4.1). Cross-target caveat documented explicitly. iOS 27.0.1 Linux CoreDevice slots are verified online/healthy without separate published latency microbenchmarks.",
+    "legacy_wda_simulator_baseline": { "target": "iPhone 17 Pro Simulator (iOS 26.4.1, Appium 3.9.1 / WDA 16.17.7)", "session_attach_ms": 1386.2, "ping_ms_p50": 47.68, "tap_35ms_ms_p50": 381.70, "ui_tree_ms_p50": 863.72, "ui_tree_bytes_xml": 39694, "appium_ram_mb_per_slot": 165 },
+    "real_iphone_16_pro_v05": { "target": "Real USB iPhone 16 Pro (iOS 26.6, 0 WDA control calls)", "session_attach_ms": 119.57, "display_info_ms": 109.82, "display_info_pre_opt_ms": 117.40, "ping_ms_p50": 0.34, "health_ms_p50": 0.99, "ui_tree_ms_p50": 272.48, "tap_burst_20_ms": 551.71, "tap_burst_20_tps": 36.25, "tap_burst_transport_ms": 1.71, "double_tap_ms_p50": 351.66, "ui_wait_settled_ms_p50": 315.92, "system_alert_check_ms_p50": 80.63, "vision_ocr_total_ms_p50": 261.55, "vision_ocr_engine_ms": 163.0 },
+    "real_iphone_16_pro_v06": { "target": "Real USB iPhone 16 Pro (iOS 26.6, 0 WDA control calls, TCP_NODELAY)", "session_attach_ms": 7.54, "display_info_ms": 5.13, "ping_ms_p50": 0.28, "ui_tree_ms_p50": 114.68, "ui_tree_diff_unchanged_bytes": 140, "ui_tree_diff_unchanged_savings_pct": 98.45, "ui_tree_diff_1change_savings_pct": 64.4, "reflex_arm_ms_p50": 4.56, "input_act_on_1rtt_ms": 687.12, "input_act_on_wire_ms": 3.12 },
+    "simulator_native_daemon_v05": { "target": "iPhone 17 Simulator (iOS 26.4.1, zero-WDA native Swift daemon)", "tap_burst_20_ms": 224.1, "tap_burst_20_tps": 89.23, "ui_tree_ms_p50": 26.76, "ui_tree_speedup_vs_wda": 31.0, "v06_hello_ms": 7.61, "v06_ping_ms": 0.34 },
+    "ios_27_coredevice_note": "iOS 27.0.1 Linux CoreDevice slots (iPhone 16 Pro, iPhone Air; plus iPad mini A17 Pro on iOS 26.1) verified 3/3 online and healthy with zero regressions using MIT-licensed CoreDevice stack (zero AGPL/GPL); separate iOS 27.0.1 latency microbenchmarks are not yet published."
+  },
+  "chrome_browser_v2": {
+    "description": "Google Chrome 156.0.8078.80 headless (1280x800, macOS arm64) 10-arena v2.0 benchmark comparing sequential WebDriver/CDP vs DDP2 browser bridge v0.4.0 (Fair-Play Audit PASS 15/15, checksum 73db61eb).",
+    "attach_ms": { "baseline": 60.03, "ddp2": 13.29, "speedup": 4.52 },
+    "tap_p50_ms": { "baseline": 16.60, "ddp2": 0.95, "speedup": 17.5 },
+    "burst_20_tap_tps": { "baseline": 60.01, "ddp2": 134.28, "speedup": 2.24 },
+    "log_storm_15k": { "baseline_captured": 9994, "baseline_dropped_pct": 33.4, "ddp2_captured": 15000, "ddp2_dropped_pct": 0.0 },
+    "reaction_mean_ms": { "baseline": 15.63, "ddp2": 1.13, "speedup": 13.8 },
+    "unicode_ms": { "baseline": 15.76, "ddp2": 1.82, "speedup": 8.7 },
+    "moving_target_lag_ms": { "baseline": 218, "ddp2": 7, "speedup": 31.1 },
+    "arenas_passed": { "baseline": "4/10", "ddp2": "10/10" }
+  },
+  "chrome_159_v06": {
+    "description": "Google Chrome 159.0.8154.107 (Linux headless 1280x720) DDP2 v0.5.0-v0.6.0 primitives, live edge startup, and live Console MCP telemetry.",
+    "primitives_ms": { "hello_ms": 0.453, "ui_tree_shadow_iframe_ms": 1.86, "ui_tree_diff_unchanged_ms": 3.311, "ui_tree_diff_unchanged_bytes": 93, "ui_tree_diff_unchanged_reduction_pct": 99.28, "ui_tree_diff_1node_ms": 2.727, "ui_tree_diff_1node_bytes": 278, "ui_tree_diff_1node_reduction_pct": 97.84, "reflex_cookie_modal_ms": 0.200, "reflex_push_ms": 0.779, "input_act_on_shadow_dom_ms": 1.012, "console_error_push_ms": 0.202, "network_error_http500_ms": 1.120, "navigation_ms": 3.525, "ui_wait_settled_ticking_clock_ms": 273, "ui_wait_settled_250ms_fetch_ms": 454 },
+    "live_edge_startup_s": { "baseline_ready_s": 25.27, "ddp2_first_frame_s": 4.23, "ddp2_ready_s": 6.45, "speedup": 3.92, "reduction_pct": 74.5 },
+    "live_console_mcp_telemetry_ms": { "screenshot_1080p_ms": 239.3, "ui_tree_ms": 14.4, "logs_ms": 46.9, "network_ms": 71.0, "installs_ms": 9.3 }
+  },
+  "compiled_native_micro": {
+    "description": "Compiled native runtime kernels (MIT/Apache-2.0, zero AGPL/GPL crates) powering sandboxed QuickJS scripting, UI tree filtering, dirty-rect settle detection, capability policy, edge host daemon, and video segment muxing.",
+    "quickjs_sandbox_startup_us_p50": { "local_arm64": 81, "cloud_linux_gke": 298 },
+    "quickjs_sandbox_100_step_loop_us_p50": { "local_arm64": 45, "cloud_linux_gke": 142 },
+    "quickjs_live_http_script": { "http_ms": 23.00, "js_exec_ms": 5.554 },
+    "filter_ui_tree_query_1000_nodes": { "latency_us": 139.33, "bytes_before": 106377, "bytes_after": 347, "reduction_pct": 99.7, "prod_live_full_ms": 91.3, "prod_live_query_ms": 18.0, "prod_live_speedup": 5.1, "prod_live_reduction_pct": 92.7 },
+    "damage_settle_1080p_bgra": { "latency_us": 289.7, "effective_fps": 3452, "caveat": "Local CPU microbenchmark, not end-to-end streaming FPS." },
+    "capability_policy_eval_ns": { "ns_per_eval": 94.7, "trials": 200000 },
+    "cmaf_segment_mux_ms_p50": { "python_ms": 0.652, "native_ms": 0.032, "speedup": 20.4, "python_rss_mib": 124.84, "native_rss_mib": 33.67, "rss_reduction_pct": 73.0, "native_seg_per_s": 13558.7 },
+    "ws_relay_mib_per_s": { "python": 917.8, "native": 3844.5, "speedup": 4.19 },
+    "edge_daemon_native": { "cold_startup_ms": 6.08, "startup_speedup_vs_python": 20.9, "ready_ms": 24.67, "ready_speedup_vs_python": 23.9, "idle_rss_mib_range": [8.11, 9.97], "ws_fanout_4sub_mib_per_s": 3102.5, "ws_fanout_speedup": 10.5 }
+  },
+  "windows_gpu_desktop_note": {
+    "status": "End-to-end live verification completed on Windows Server 2022 + NVIDIA Tesla T4 GPU (3/3 checkpoints passed in 2m 45s with Win32 hardware scancodes and DXGI NVENC H.264 capture).",
+    "l4_note": "NVIDIA L4 is supported in serverless cloud IaC templates only (no live L4 E2E run recorded).",
+    "caveat": "No head-to-head Appium-desktop benchmark is claimed in this dataset.",
+    "live_e2e_tesla_t4": { "os": "Windows Server 2022 Desktop", "gpu": "NVIDIA Tesla T4", "verdict": "PASSED", "checkpoints_passed": "3/3", "wall_time_s": 165, "wall_time_display": "2m 45s", "archived_replay_s": 160.8, "capture_pipeline": "DXGI ddagrab + h264_nvenc", "input_pipeline": "Win32 hardware VK+scancode chords (Ctrl+Alt+G 3x toggle) + DirectX/CEF overlay", "post_test_state": "Ephemeral T4 VM and firewall rule deleted immediately after verification" },
+    "l4_support": { "status": "template_only", "live_e2e_recorded": false, "note": "Serverless scale-to-zero cloud IaC templates support T4 and L4 RTX vWS GPU instances (min_running_hosts=0, $0/hr idle). No live L4 E2E run is recorded." },
+    "idle_gpu_cost_guard": { "terminated_vms": "17/17", "running_ephemeral_vms": 0, "idle_cost_usd_per_hr": 0.0, "zero_idle_compliant": true },
+    "serverless_cold_boot_s": { "cpu_kvm_suspend_resume_range": [7.0, 12.5], "cpu_kvm_cold_stop_start_range": [82.0, 165.0], "gpu_cold_range": [35.0, 59.0], "gpu_legacy_cold_range": [87.0, 170.0], "caveat": "GCE instances.suspend/resume is CPU+KVM-only (not supported on T4/L4 GPU VMs)." }
+  }
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var state = {
+    data: null,
+    activeTab: "speedrun",
+    speedrunSort: "default",
+    speedrunScale: "shared",
+    speedrunSelected: 9,
+    fleetSub: "latency",
+    chromeSub: "chrome156",
+    allExpanded: false
+  };
+
+  var VALID_TABS = ["speedrun", "android-fleet", "pixel-6a", "ios", "chrome", "windows-gpu", "microbench"];
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmt(n, digits) {
+    if (typeof n !== "number" || !isFinite(n)) return String(n);
+    return n.toLocaleString("en-US", {
+      minimumFractionDigits: digits == null ? 0 : digits,
+      maximumFractionDigits: digits == null ? 2 : digits
+    });
+  }
+
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { el.classList.remove("show"); }, 2200);
+  }
+
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem("ddp-bench-theme"); } catch (e) {}
+    var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+    applyTheme(saved || (prefersLight ? "light" : "dark"));
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    try { localStorage.setItem("ddp-bench-theme", theme); } catch (e) {}
+    var label = document.getElementById("theme-label");
+    var icon = document.getElementById("theme-icon");
+    if (theme === "dark") {
+      label.textContent = "Light";
+      icon.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3.2" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+    } else {
+      label.textContent = "Dark";
+      icon.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13.2 10.4A5.5 5.5 0 0 1 5.6 2.8a5.6 5.6 0 1 0 7.6 7.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    }
+  }
+
+  function renderDualBarSvg(opts) {
+    var rows = opts.rows;
+    var w = 960;
+    var labelW = opts.labelW || 225;
+    var badgeW = 94;
+    var valueW = 115;
+    var barX = labelW + 16;
+    var barMax = w - barX - valueW - badgeW - 20;
+    var rowH = 54;
+    var topPad = opts.sharedMax ? 28 : 10;
+    var h = topPad + rows.length * rowH + (opts.sharedMax ? 24 : 10);
+    var parts = [
+      '<div class="svg-scroll"><svg class="chart-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(opts.ariaLabel || "Benchmark comparison chart") + '">'
+    ];
+
+    if (opts.sharedMax) {
+      var ticks = opts.ticks || [0, opts.sharedMax * 0.25, opts.sharedMax * 0.5, opts.sharedMax * 0.75, opts.sharedMax];
+      ticks.forEach(function (t) {
+        var x = barX + barMax * (t / opts.sharedMax);
+        parts.push('<line x1="' + x.toFixed(1) + '" y1="' + (topPad - 4) + '" x2="' + x.toFixed(1) + '" y2="' + (topPad + rows.length * rowH) + '" stroke="var(--grid)" stroke-width="1"/>');
+        parts.push('<text x="' + x.toFixed(1) + '" y="' + (topPad + rows.length * rowH + 16) + '" fill="var(--text-dim)" font-family="var(--font-mono)" font-size="10.5" text-anchor="middle">' + esc(opts.tickFmt ? opts.tickFmt(t) : fmt(t, 0)) + '</text>');
+      });
+    }
+
+    rows.forEach(function (r, idx) {
+      var y = topPad + idx * rowH;
+      var maxV = opts.sharedMax || Math.max(r.baseVal || 0, r.ddpVal || 0, 1);
+      var bw = r.baseVal != null ? Math.max(4, barMax * Math.min(1, r.baseVal / maxV)) : 0;
+      var dw = r.ddpVal != null ? Math.max(4, barMax * Math.min(1, r.ddpVal / maxV)) : 0;
+      var baseColor = r.baseFail ? "var(--bad)" : "var(--baseline)";
+      var ddpColor = r.ddpColor || "var(--accent)";
+      var selectedCls = (opts.selectedIdx === idx) ? " selected" : "";
+
+      parts.push('<g class="bar-row' + selectedCls + '" data-row-idx="' + idx + '" tabindex="0" role="button" aria-label="' + esc(r.label + ": " + r.baseText + " vs " + r.ddpText) + '">');
+      parts.push('<rect class="row-bg" x="2" y="' + (y + 2) + '" width="' + (w - 4) + '" height="' + (rowH - 6) + '" rx="8" fill="var(--bg-subtle)" stroke="transparent"/>');
+      parts.push('<text x="14" y="' + (y + 22) + '" fill="var(--text)" font-family="' + (opts.monoLabels ? 'var(--font-mono)' : 'var(--font-sans)') + '" font-size="12.5" font-weight="600">' + esc(r.label) + '</text>');
+      if (r.sub) {
+        parts.push('<text x="14" y="' + (y + 38) + '" fill="var(--text-dim)" font-family="var(--font-sans)" font-size="10.5">' + esc(r.sub) + '</text>');
+      }
+      if (r.baseVal != null) {
+        parts.push('<rect x="' + barX + '" y="' + (y + 10) + '" width="' + bw.toFixed(1) + '" height="13" rx="3.5" fill="' + baseColor + '"/>');
+        parts.push('<text x="' + (barX + barMax + 10) + '" y="' + (y + 20) + '" fill="' + (r.baseFail ? 'var(--bad)' : 'var(--baseline-text)') + '" font-family="var(--font-mono)" font-size="11">' + esc(r.baseText) + '</text>');
+      }
+      if (r.ddpVal != null) {
+        parts.push('<rect x="' + barX + '" y="' + (y + 26) + '" width="' + dw.toFixed(1) + '" height="13" rx="3.5" fill="' + ddpColor + '"/>');
+        parts.push('<text x="' + (barX + barMax + 10) + '" y="' + (y + 36) + '" fill="' + ddpColor + '" font-family="var(--font-mono)" font-size="11" font-weight="700">' + esc(r.ddpText) + '</text>');
+      }
+      if (r.badge) {
+        var bx = w - badgeW - 10;
+        var bFill = r.badgeTone === "warn" ? "var(--warn-soft)" : (r.badgeTone === "green" ? "var(--green-soft)" : "var(--accent-soft)");
+        var bText = r.badgeTone === "warn" ? "var(--warn)" : (r.badgeTone === "green" ? "var(--green)" : "var(--accent)");
+        parts.push('<rect x="' + bx + '" y="' + (y + 13) + '" width="' + badgeW + '" height="24" rx="12" fill="' + bFill + '"/>');
+        parts.push('<text x="' + (bx + badgeW / 2) + '" y="' + (y + 29) + '" fill="' + bText + '" font-family="var(--font-mono)" font-size="11.5" font-weight="700" text-anchor="middle">' + esc(r.badge) + '</text>');
+      }
+      parts.push('</g>');
+    });
+
+    parts.push('</svg></div>');
+    return parts.join("");
+  }
+
+  function renderSingleBarSvg(opts) {
+    var rows = opts.rows;
+    var w = 960;
+    var labelW = opts.labelW || 255;
+    var valueW = 185;
+    var barX = labelW + 14;
+    var barMax = w - barX - valueW - 18;
+    var rowH = 38;
+    var topPad = 10;
+    var h = topPad + rows.length * rowH + 12;
+    var maxV = opts.maxVal || Math.max.apply(null, rows.map(function (r) { return r.val; }).concat([1]));
+    var parts = [
+      '<div class="svg-scroll"><svg class="chart-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(opts.ariaLabel || "Metric bars") + '">'
+    ];
+    rows.forEach(function (r, idx) {
+      var y = topPad + idx * rowH;
+      var bw = Math.max(5, barMax * Math.min(1, r.val / (r.rowMax || maxV)));
+      var col = r.color || "var(--accent)";
+      parts.push('<rect x="2" y="' + (y + 2) + '" width="' + (w - 4) + '" height="' + (rowH - 6) + '" rx="7" fill="var(--bg-subtle)"/>');
+      parts.push('<text x="14" y="' + (y + 22) + '" fill="var(--text)" font-family="var(--font-sans)" font-size="12.5" font-weight="600">' + esc(r.label) + '</text>');
+      parts.push('<rect x="' + barX + '" y="' + (y + 10) + '" width="' + bw.toFixed(1) + '" height="16" rx="4" fill="' + col + '"/>');
+      parts.push('<text x="' + (barX + bw + 10).toFixed(1) + '" y="' + (y + 22) + '" fill="' + col + '" font-family="var(--font-mono)" font-size="11.5" font-weight="700">' + esc(r.text) + '</text>');
+    });
+    parts.push('</svg></div>');
+    return parts.join("");
+  }
+
+  function renderSpeedrun() {
+    var sr = state.data.speedrun_v21_fair;
+    var s = sr.summary;
+    var arenas = sr.per_arena_wall_ms_p50.slice();
+
+    if (state.speedrunSort === "speedup") {
+      arenas.sort(function (a, b) { return (b.appium_ms / b.ddp2_ms) - (a.appium_ms / a.ddp2_ms); });
+    } else if (state.speedrunSort === "appium") {
+      arenas.sort(function (a, b) { return b.appium_ms - a.appium_ms; });
+    } else if (state.speedrunSort === "caveated") {
+      arenas = arenas.filter(function (a) { return !!a.note || a.appium_pass_pct < 100 || a.ddp2_pass_pct < 100; });
+    }
+
+    if (state.speedrunSelected >= arenas.length) state.speedrunSelected = 0;
+    var sel = arenas[state.speedrunSelected] || arenas[0];
+
+    var rows = arenas.map(function (a) {
+      var ratio = a.appium_ms / a.ddp2_ms;
+      var badge = ratio >= 1 ? fmt(ratio, 2) + "x" : fmt(a.ddp2_ms / a.appium_ms, 2) + "x slower";
+      var sub = "Appium " + a.appium_pass_pct + "% · DDP2 " + a.ddp2_pass_pct + "%";
+      var tone = (a.ddp2_pass_pct < 100 || a.appium_pass_pct === 0) ? "warn" : (ratio >= 3 ? "green" : "cyan");
+      return {
+        label: a.arena,
+        sub: sub,
+        baseVal: a.appium_ms,
+        ddpVal: a.ddp2_ms,
+        baseText: fmt(a.appium_ms, 0) + " ms",
+        ddpText: fmt(a.ddp2_ms, 0) + " ms",
+        baseFail: a.appium_pass_pct === 0,
+        badge: badge,
+        badgeTone: tone
+      };
+    });
+
+    var svgHtml = renderDualBarSvg({
+      rows: rows,
+      monoLabels: true,
+      sharedMax: state.speedrunScale === "shared" ? 20000 : null,
+      ticks: [0, 5000, 10000, 15000, 20000],
+      tickFmt: function (t) { return (t / 1000) + "s"; },
+      selectedIdx: state.speedrunSelected,
+      ariaLabel: "10-Arena v2.1-fair speedrun comparison"
+    });
+
+    var selRatio = sel.appium_ms / sel.ddp2_ms;
+    var detailHtml =
+      '<div class="detail-strip" id="speedrun-detail">' +
+        '<div><strong>Selected Arena:</strong> <code>' + esc(sel.arena) + '</code> — ' +
+        'Appium <strong>' + fmt(sel.appium_ms, 1) + ' ms</strong> (' + sel.appium_pass_pct + '% pass) vs ' +
+        'DDP2 <strong>' + fmt(sel.ddp2_ms, 1) + ' ms</strong> (' + sel.ddp2_pass_pct + '% pass) · ' +
+        '<strong>' + (selRatio >= 1 ? fmt(selRatio, 2) + '× faster' : fmt(1 / selRatio, 2) + '× slower') + '</strong>' +
+        (sel.detail ? ' · ' + esc(sel.detail) : '') +
+        (sel.note ? '<div style="margin-top:4px;color:var(--warn);"><strong>Fairness Note:</strong> ' + esc(sel.note) + '</div>' : '') +
+        '</div>' +
+      '</div>';
+
+    var tableRows = arenas.map(function (a) {
+      var ratio = a.appium_ms / a.ddp2_ms;
+      var appPill = a.appium_pass_pct === 100 ? "pill-green" : "pill-bad";
+      var ddpPill = a.ddp2_pass_pct === 100 ? "pill-green" : "pill-warn";
+      return '<tr>' +
+        '<td class="mono"><strong>' + esc(a.arena) + '</strong></td>' +
+        '<td class="num">' + fmt(a.appium_ms, 1) + ' ms</td>' +
+        '<td><span class="pill ' + appPill + '">' + a.appium_pass_pct + '%</span></td>' +
+        '<td class="num" style="color:var(--accent);font-weight:700;">' + fmt(a.ddp2_ms, 1) + ' ms</td>' +
+        '<td><span class="pill ' + ddpPill + '">' + a.ddp2_pass_pct + '%</span></td>' +
+        '<td class="num"><span class="pill pill-cyan">' + (ratio >= 1 ? fmt(ratio, 2) + '×' : fmt(1 / ratio, 2) + '× slower') + '</span></td>' +
+        '<td style="color:var(--text-muted);">' + esc(a.note || a.detail || "") + '</td>' +
+      '</tr>';
+    }).join("");
+
+    return (
+      '<div class="kpi-grid">' +
+        '<div class="kpi-card"><div class="kpi-label">E2E Wall Time (p50)</div><div class="kpi-value">' + fmt(s.speedrun_wall_s_p50.ddp2, 2) + 's vs ' + fmt(s.speedrun_wall_s_p50.appium, 2) + 's</div><div class="kpi-sub">' + fmt(s.speedrun_wall_s_p50.speedup, 2) + '× faster · 5.4× lower std (0.95s vs 5.15s)</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Arenas Passed (p50 / Mean)</div><div class="kpi-value green">' + fmt(s.arenas_passed_p50.ddp2, 0) + '/10 vs ' + fmt(s.arenas_passed_p50.appium, 0) + '/10</div><div class="kpi-sub">Mean: ' + fmt(s.arenas_passed_mean_std.ddp2_mean, 2) + ' ± 0.50 vs ' + fmt(s.arenas_passed_mean_std.appium_mean, 2) + ' ± 0.00</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">LLM UI Tree Tokens (Mean)</div><div class="kpi-value green">-' + fmt(s.ui_tree_est_tokens_mean.reduction_pct, 1) + '%</div><div class="kpi-sub">' + fmt(s.ui_tree_est_tokens_mean.ddp2, 0) + ' vs ' + fmt(s.ui_tree_est_tokens_mean.appium, 0) + ' est. tokens · 97 vs 132.5 RPCs</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">canvas_charge (12 Rounds)</div><div class="kpi-value warn">100% vs 0%</div><div class="kpi-sub">DDP2 12/12 rounds vs Appium 3/12 (~700 ms shot RTT)</div></div>' +
+      '</div>' +
+      '<div class="banner banner-info"><div><strong>Fair-Play Audit 4/4 PASS:</strong> Paired N=4 trials on Pixel 8a &amp; Galaxy A36 5G (Android 17), seed <code>20260412</code>. All <code>supports_* = False</code> short-circuits removed; Appium 3.8.0 (loopback <code>127.0.0.1:4723</code>) given split <code>/actions</code>, static 6-pointer chords, WS <code>startLogsBroadcast</code>, and matched 8-try velocity prediction. Note: DDP2 scored <code>75%</code> (3/4) vs Appium <code>100%</code> (4/4) on <code>tap_accuracy</code>.</div></div>' +
+      '<div class="panel">' +
+        '<div class="panel-head">' +
+          '<div><h2 class="panel-title">Per-Arena Wall Time (p50 ms, Lower Is Better)</h2><p class="panel-sub">Click or hover any arena bar to inspect pass rates, timing deltas, and fairness caveats.</p></div>' +
+          '<div class="controls">' +
+            '<select class="ctrl-select" id="sr-sort" aria-label="Sort arenas">' +
+              '<option value="default"' + (state.speedrunSort === "default" ? " selected" : "") + '>Arena Order (1–10)</option>' +
+              '<option value="speedup"' + (state.speedrunSort === "speedup" ? " selected" : "") + '>Highest Speedup</option>' +
+              '<option value="appium"' + (state.speedrunSort === "appium" ? " selected" : "") + '>Slowest Appium</option>' +
+              '<option value="caveated"' + (state.speedrunSort === "caveated" ? " selected" : "") + '>Caveated / Notable Only</option>' +
+            '</select>' +
+            '<div class="seg" role="group" aria-label="Axis scale">' +
+              '<button type="button" data-sr-scale="shared" class="' + (state.speedrunScale === "shared" ? "active" : "") + '">Shared 0–20s</button>' +
+              '<button type="button" data-sr-scale="row" class="' + (state.speedrunScale === "row" ? "active" : "") + '">Per-Row Scale</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="legend">' +
+          '<span class="legend-item"><span class="swatch" style="background:var(--baseline)"></span>Fair Appium 3.8.0 (loopback)</span>' +
+          '<span class="legend-item"><span class="swatch" style="background:var(--bad)"></span>Appium 0% Pass (canvas_charge)</span>' +
+          '<span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>duzz-device/2 v0.4.0</span>' +
+        '</div>' +
+        svgHtml +
+        detailHtml +
+      '</div>' +
+      '<div class="panel">' +
+        '<h3 class="panel-title" style="margin-bottom:8px;">Full 10-Arena Table (v2.1-fair, N = 4 Paired Trials)</h3>' +
+        '<div class="table-wrap"><table><thead><tr><th>Arena</th><th class="num">Appium p50</th><th>Appium Pass</th><th class="num">DDP2 p50</th><th>DDP2 Pass</th><th class="num">Speedup</th><th>Details &amp; Honest Notes</th></tr></thead><tbody>' + tableRows + '</tbody></table></div>' +
+      '</div>'
+    );
+  }
+
+  function renderAndroidFleet() {
+    var m = state.data.android_fleet_v1.metrics;
+    var subHtml = "";
+
+    if (state.fleetSub === "latency") {
+      subHtml = renderDualBarSvg({
+        ariaLabel: "10-Phone Android Fleet Latency Comparison",
+        rows: [
+          { label: "Cold Attach (DDP2 Hot)", sub: "Loopback Appium :4723 (p95 2,690 ms)", baseVal: m.cold_attach_ms_p50.appium, ddpVal: m.cold_attach_ms_p50.ddp2_hot, baseText: fmt(m.cold_attach_ms_p50.appium, 2) + " ms", ddpText: fmt(m.cold_attach_ms_p50.ddp2_hot, 2) + " ms", badge: fmt(m.cold_attach_ms_p50.speedup_hot, 2) + "×" },
+          { label: "Cold Attach (DDP2 Push+Boot)", sub: "Full cold push+boot+attach across 10 phones", baseVal: m.cold_attach_ms_p50.appium, ddpVal: m.cold_attach_ms_p50.ddp2_cold, baseText: fmt(m.cold_attach_ms_p50.appium, 2) + " ms", ddpText: fmt(m.cold_attach_ms_p50.ddp2_cold, 2) + " ms", badge: fmt(m.cold_attach_ms_p50.speedup_cold, 2) + "×" },
+          { label: "Tap Latency (0 ms hold)", sub: "50 taps across 10 phones (p95 8.69 vs 102.97 ms)", baseVal: m.tap_0ms_ms_p50.appium, ddpVal: m.tap_0ms_ms_p50.ddp2, baseText: fmt(m.tap_0ms_ms_p50.appium, 2) + " ms", ddpText: fmt(m.tap_0ms_ms_p50.ddp2, 2) + " ms", badge: fmt(m.tap_0ms_ms_p50.speedup, 2) + "×", badgeTone: "green" },
+          { label: "Tap Latency (35 ms hold)", sub: "On-device delta 1.9 vs 17.9 ms (9.4× lower jitter)", baseVal: m.tap_35ms_ms_p50.appium, ddpVal: m.tap_35ms_ms_p50.ddp2, baseText: fmt(m.tap_35ms_ms_p50.appium, 2) + " ms", ddpText: fmt(m.tap_35ms_ms_p50.ddp2, 2) + " ms", badge: fmt(m.tap_35ms_ms_p50.speedup, 2) + "×" },
+          { label: "Unicode Input ('Duzz ⚡ 2026')", sub: "Multi-script + emoji delivery p50", baseVal: m.unicode_input_ms_p50.appium, ddpVal: m.unicode_input_ms_p50.ddp2, baseText: fmt(m.unicode_input_ms_p50.appium, 2) + " ms", ddpText: fmt(m.unicode_input_ms_p50.ddp2, 2) + " ms", badge: fmt(m.unicode_input_ms_p50.speedup, 1) + "×", badgeTone: "green" },
+          { label: "Reaction Tree (600 ms gate)", sub: "Event-driven vs polling p50", baseVal: m.reaction_tree_ms_p50.appium, ddpVal: m.reaction_tree_ms_p50.ddp2, baseText: fmt(m.reaction_tree_ms_p50.appium, 1) + " ms", ddpText: fmt(m.reaction_tree_ms_p50.ddp2, 1) + " ms", badge: fmt(m.reaction_tree_ms_p50.speedup, 2) + "×" },
+          { label: "Tap During 15k Log Storm", sub: "Concurrent touch delivery p50", baseVal: m.storm_tap_ms_p50.appium, ddpVal: m.storm_tap_ms_p50.ddp2, baseText: fmt(m.storm_tap_ms_p50.appium, 2) + " ms", ddpText: fmt(m.storm_tap_ms_p50.ddp2, 2) + " ms", badge: fmt(m.storm_tap_ms_p50.speedup, 2) + "×" },
+          { label: "Scroll to Item #42", sub: "60-item list navigation p50", baseVal: m.scroll_item_42_ms_p50.appium, ddpVal: m.scroll_item_42_ms_p50.ddp2, baseText: fmt(m.scroll_item_42_ms_p50.appium, 0) + " ms", ddpText: fmt(m.scroll_item_42_ms_p50.ddp2, 0) + " ms", badge: fmt(m.scroll_item_42_ms_p50.speedup, 2) + "×" }
+        ]
+      });
+    } else if (state.fleetSub === "throughput") {
+      subHtml = renderDualBarSvg({
+        ariaLabel: "10-Phone Android Fleet Throughput Comparison",
+        rows: [
+          { label: "20-Tap Burst Throughput", sub: "Higher is better (316.5 ms vs 1,136.3 ms wall)", baseVal: m.burst_20_tap_tps_p50.appium, ddpVal: m.burst_20_tap_tps_p50.ddp2, baseText: fmt(m.burst_20_tap_tps_p50.appium, 2) + " TPS", ddpText: fmt(m.burst_20_tap_tps_p50.ddp2, 2) + " TPS", badge: fmt(m.burst_20_tap_tps_p50.speedup, 2) + "×", badgeTone: "green", ddpColor: "var(--green)" },
+          { label: "500 ms Sine Curve Sampling", sub: "Higher is better (506.7 ms vs 1,284.8 ms wall)", baseVal: m.sine_curve_500ms_hz_p50.appium, ddpVal: m.sine_curve_500ms_hz_p50.ddp2, baseText: fmt(m.sine_curve_500ms_hz_p50.appium, 2) + " Hz", ddpText: fmt(m.sine_curve_500ms_hz_p50.ddp2, 2) + " Hz", badge: fmt(m.sine_curve_500ms_hz_p50.speedup, 2) + "×", badgeTone: "green", ddpColor: "var(--green)" },
+          { label: "Android 17 Pixel Sine Curve", sub: "OS-generation discovery: Appium drops to 33.5 Hz", baseVal: m.sine_curve_500ms_hz_p50.android_17_appium_min_hz, ddpVal: m.sine_curve_500ms_hz_p50.android_17_ddp2_hz_range[1], baseText: fmt(m.sine_curve_500ms_hz_p50.android_17_appium_min_hz, 2) + " Hz", ddpText: fmt(m.sine_curve_500ms_hz_p50.android_17_ddp2_hz_range[1], 1) + " Hz", badge: "6.5×", badgeTone: "green", ddpColor: "var(--green)" }
+        ]
+      });
+    } else {
+      var ls = m.log_storm_150k_single_read;
+      subHtml =
+        '<div class="banner banner-warn"><div><strong>Mandatory Caveat:</strong> The <code>33.72%</code> drop below occurs only on Appium\'s <strong>single post-storm <code>POST /se/log</code> read</strong> (10k ring buffer cap). When Appium uses WebSocket <code>mobile: startLogsBroadcast</code> (see <code>v2.1-fair</code> tab), both drivers capture <code>100%</code> of lines.</div></div>' +
+        renderDualBarSvg({
+          ariaLabel: "150k Log Storm Single-Read vs Push",
+          rows: [
+            { label: "150k Lines Captured (Single Read)", sub: "Higher is better — Appium 10k ring cap vs DDP2 push", baseVal: ls.appium_captured, ddpVal: ls.ddp2_captured, baseText: fmt(ls.appium_captured, 0) + " (-33.7%)", ddpText: fmt(ls.ddp2_captured, 0) + " (0% drop)", badge: "0% loss", badgeTone: "warn", ddpColor: "var(--green)" },
+            { label: "Log Drain Latency (p50)", sub: "Lower is better", baseVal: ls.appium_drain_ms_p50, ddpVal: ls.ddp2_drain_ms_p50, baseText: fmt(ls.appium_drain_ms_p50, 2) + " ms", ddpText: fmt(ls.ddp2_drain_ms_p50, 3) + " ms", badge: fmt(ls.drain_speedup, 1) + "×", badgeTone: "green" }
+          ]
+        });
+    }
+
+    return (
+      '<div class="kpi-grid">' +
+        '<div class="kpi-card"><div class="kpi-label">Fleet Cold Attach (v0.2.0)</div><div class="kpi-value">218.5 / 522.7 ms</div><div class="kpi-sub">Hot (10.1×) / Cold push+boot (4.2×) vs 2,200 ms</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Zero-Hold Tap (p50)</div><div class="kpi-value green">4.21 ms vs 66.36 ms</div><div class="kpi-sub">15.76× faster across 50 taps / 10 phones</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Unicode Input (p50)</div><div class="kpi-value green">14.87 ms vs 581.58 ms</div><div class="kpi-sub">39.11× faster ("Duzz ⚡ 2026")</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Sine Curve (Android 17)</div><div class="kpi-value">221.6 Hz vs 33.5 Hz</div><div class="kpi-sub">6.5× on Android 17 Pixels · 2.58× fleet p50</div></div>' +
+      '</div>' +
+      '<div class="banner banner-warn"><div><strong>Anti-Conflation Guardrail:</strong> These are <strong>10-phone parallel fleet (<code>v0.2.0</code>)</strong> measurements (<code>218.53 ms</code> hot / <code>522.67 ms</code> cold). Do NOT conflate with the separate single Pixel 6a <code>v0.3.0</code> hillclimb (<code>3.82 ms</code>).</div><button class="btn" type="button" data-jump-tab="pixel-6a">View Pixel 6a v0.3.0 →</button></div>' +
+      '<div class="panel">' +
+        '<div class="panel-head">' +
+          '<div><h2 class="panel-title">10 Physical Android Phones in Parallel (Android 13, 16 &amp; 17)</h2><p class="panel-sub">Samsung &amp; Google Pixel hardware · Best-case loopback Appium 3.8.0 (127.0.0.1:4723) vs DDP2 v0.2.0 (per-row scale).</p></div>' +
+          '<div class="seg" role="group" aria-label="Fleet metric view">' +
+            '<button type="button" data-fleet-sub="latency" class="' + (state.fleetSub === "latency" ? "active" : "") + '">Latency (ms)</button>' +
+            '<button type="button" data-fleet-sub="throughput" class="' + (state.fleetSub === "throughput" ? "active" : "") + '">Throughput (TPS / Hz)</button>' +
+            '<button type="button" data-fleet-sub="logstorm" class="' + (state.fleetSub === "logstorm" ? "active" : "") + '">150k Log Storm</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="legend"><span class="legend-item"><span class="swatch" style="background:var(--baseline)"></span>Appium 3.8.0 (loopback)</span><span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>DDP2 v0.2.0</span></div>' +
+        subHtml +
+      '</div>'
+    );
+  }
+
+  function renderPixel6a() {
+    var p = state.data.single_device_pixel_6a_v030;
+    return (
+      '<div class="kpi-grid">' +
+        '<div class="kpi-card"><div class="kpi-label">Cold hello Attach (p50)</div><div class="kpi-value">3.82 ms vs 2,144 ms</div><div class="kpi-sub">561× faster on exact same Pixel 6a (min 3.16 ms)</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">ui.tree (64 Nodes, p50)</div><div class="kpi-value green">5.52 ms</div><div class="kpi-sub">Min 3.51 ms · compact structured refs</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">display.info / ping (p50)</div><div class="kpi-value green">0.81 ms / 0.67 ms</div><div class="kpi-sub">Sub-millisecond persistent WS control</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Event-Driven ui.wait_for</div><div class="kpi-value">18.0 ms</div><div class="kpi-sub">Zero polling loop delay</div></div>' +
+      '</div>' +
+      '<div class="banner banner-warn"><div><strong>Scope Separation Notice:</strong> Single-device <code>v0.3.0</code> hillclimb on <strong>Google Pixel 6a (Android 16)</strong>. This <code>3.82 ms</code> attach figure must <strong>never</strong> be labeled as a 10-phone fleet number (the 10-phone <code>v0.2.0</code> fleet measured <code>218.53 ms</code> hot / <code>522.67 ms</code> cold).</div></div>' +
+      '<div class="panel">' +
+        '<div class="panel-head"><div><h2 class="panel-title">Same-Phone Session Attach Comparison (Google Pixel 6a, Android 16)</h2><p class="panel-sub">Loopback Appium 3.8.0 vs duzz-device/2 v0.3.0 on identical physical hardware.</p></div></div>' +
+        renderDualBarSvg({
+          ariaLabel: "Single Pixel 6a Attach Comparison",
+          rows: [
+            { label: "Session Attach (hello p50)", sub: "DDP2 min: 3.16 ms vs Appium 2,144.0 ms", baseVal: p.hello_attach_ms_p50.appium, ddpVal: p.hello_attach_ms_p50.ddp2, baseText: fmt(p.hello_attach_ms_p50.appium, 1) + " ms", ddpText: fmt(p.hello_attach_ms_p50.ddp2, 2) + " ms", badge: p.hello_attach_ms_p50.speedup + "×", badgeTone: "green" }
+          ]
+        }) +
+      '</div>' +
+      '<div class="panel">' +
+        '<div class="panel-head"><div><h2 class="panel-title">DDP2 v0.3.0 Sub-20 ms Primitive Latency Profile (Shared 0–20 ms Scale)</h2><p class="panel-sub">All primitives measured on physical Google Pixel 6a (Android 16).</p></div></div>' +
+        renderSingleBarSvg({
+          ariaLabel: "Pixel 6a v0.3.0 primitives",
+          maxVal: 20,
+          rows: [
+            { label: "ping (p50)", val: p.ping_ms_p50, text: fmt(p.ping_ms_p50, 2) + " ms", color: "var(--green)" },
+            { label: "display.info (p50)", val: p.display_info_ms_p50, text: fmt(p.display_info_ms_p50, 2) + " ms", color: "var(--green)" },
+            { label: "hello cold attach (p50)", val: p.hello_attach_ms_p50.ddp2, text: fmt(p.hello_attach_ms_p50.ddp2, 2) + " ms (min 3.16 ms)", color: "var(--accent)" },
+            { label: "ui.tree (64 nodes, p50)", val: p.ui_tree_ms_p50, text: fmt(p.ui_tree_ms_p50, 2) + " ms (min 3.51 ms)", color: "var(--accent)" },
+            { label: "ui.wait_for event detect", val: p.ui_wait_for_detect_ms, text: fmt(p.ui_wait_for_detect_ms, 1) + " ms", color: "var(--accent)" }
+          ]
+        }) +
+      '</div>'
+    );
+  }
+
+  function renderIos() {
+    var ios = state.data.ios_real_iphone;
+    var leg = ios.legacy_wda_simulator_baseline;
+    var v05 = ios.real_iphone_16_pro_v05;
+    var v06 = ios.real_iphone_16_pro_v06;
+    var sim = ios.simulator_native_daemon_v05;
+
+    return (
+      '<div class="kpi-grid">' +
+        '<div class="kpi-card"><div class="kpi-label">USB iPhone 16 Pro Attach</div><div class="kpi-value green">7.54 ms (v0.6.0)</div><div class="kpi-sub">0 WDA calls · 15.9× vs v0.5.0 · 183.8× vs WDA Sim*</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Transport Ping (p50)</div><div class="kpi-value green">0.28 ms</div><div class="kpi-sub">Pure-asyncio USB forwarding (TCP_NODELAY)</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">ui.tree / tree_diff</div><div class="kpi-value">114.68 ms / -98.5%</div><div class="kpi-sub">Unchanged diff: 140 B · 1-change: -64.4%</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">iOS 27.0.1 CoreDevice</div><div class="kpi-value neutral">3/3 Slots Online</div><div class="kpi-sub">Verified healthy · no 27.0.1 microbench published yet</div></div>' +
+      '</div>' +
+      '<div class="banner banner-warn"><div><strong>Cross-Target &amp; iOS 27.0.1 Caveat:</strong> Native <code>v0.5.0/v0.6.0</code> numbers ran on a <strong>real USB iPhone 16 Pro (iOS 26.6)</strong> with <code>0</code> WDA control calls, whereas the legacy Appium <code>3.9.1</code> / WDA <code>16.17.7</code> baseline ran on <strong>iPhone 17 Pro Simulator (iOS 26.4.1)</strong>. iOS <code>27.0.1</code> Linux CoreDevice slots are verified online/healthy without separate published latency microbenchmarks.</div></div>' +
+      '<div class="panel">' +
+        '<div class="panel-head"><div><h2 class="panel-title">Real USB iPhone 16 Pro (iOS 26.6) Zero-WDA Native Swift Daemon</h2><p class="panel-sub">Per-row scale comparing v0.6.0 / v0.5.0 USB against legacy WDA Simulator baseline and pre-opt v0.5.0.</p></div></div>' +
+        '<div class="legend"><span class="legend-item"><span class="swatch" style="background:var(--baseline)"></span>Legacy WDA (Sim*) / v0.5.0 Pre-Opt</span><span class="legend-item"><span class="swatch" style="background:var(--green)"></span>Native Swift Daemon (Real USB iOS 26.6)</span></div>' +
+        renderDualBarSvg({
+          ariaLabel: "Real USB iPhone 16 Pro vs Legacy WDA",
+          rows: [
+            { label: "Session Attach (hello)", sub: "vs Legacy WDA Simulator* (v0.5.0 USB: 119.57 ms)", baseVal: leg.session_attach_ms, ddpVal: v06.session_attach_ms, baseText: fmt(leg.session_attach_ms, 1) + " ms", ddpText: fmt(v06.session_attach_ms, 2) + " ms", badge: "183.8×", badgeTone: "green", ddpColor: "var(--green)" },
+            { label: "display.info (USB v0.5 → v0.6)", sub: "Same physical USB iPhone 16 Pro", baseVal: v05.display_info_pre_opt_ms, ddpVal: v06.display_info_ms, baseText: fmt(v05.display_info_pre_opt_ms, 2) + " ms", ddpText: fmt(v06.display_info_ms, 2) + " ms", badge: "22.9×", badgeTone: "green", ddpColor: "var(--green)" },
+            { label: "Transport Ping (p50)", sub: "vs Legacy WDA Simulator*", baseVal: leg.ping_ms_p50, ddpVal: v06.ping_ms_p50, baseText: fmt(leg.ping_ms_p50, 2) + " ms", ddpText: fmt(v06.ping_ms_p50, 2) + " ms", badge: "170.3×", badgeTone: "green", ddpColor: "var(--green)" },
+            { label: "ui.tree (p50, Real USB)", sub: "vs Legacy WDA Sim* (v0.5.0 USB: 272.48 ms)", baseVal: leg.ui_tree_ms_p50, ddpVal: v06.ui_tree_ms_p50, baseText: fmt(leg.ui_tree_ms_p50, 2) + " ms", ddpText: fmt(v06.ui_tree_ms_p50, 2) + " ms", badge: "7.5×", badgeTone: "green", ddpColor: "var(--green)" },
+            { label: "20-Tap Burst (TPS, Higher Better)", sub: "Real USB 1-hop 551.7 ms (1.71 ms wire) vs 4.64 TPS ref", baseVal: 4.64, ddpVal: v05.tap_burst_20_tps, baseText: "4.64 TPS", ddpText: fmt(v05.tap_burst_20_tps, 2) + " TPS", badge: "7.8×", badgeTone: "green", ddpColor: "var(--green)" }
+          ]
+        }) +
+      '</div>' +
+      '<div class="two-col">' +
+        '<div class="panel">' +
+          '<h3 class="panel-title">Same-Target iOS Simulator (iOS 26.4.1)</h3>' +
+          '<p class="panel-sub" style="margin-bottom:10px;">Apples-to-apples on iPhone 17 Simulator (0 MB Appium RAM/slot, ~165 MB eliminated)</p>' +
+          '<div class="table-wrap"><table><tbody>' +
+            '<tr><td>Native Swift <code>ui.tree</code> p50</td><td class="num"><strong>' + fmt(sim.ui_tree_ms_p50, 2) + ' ms</strong> vs ' + fmt(leg.ui_tree_ms_p50, 2) + ' ms</td><td><span class="pill pill-green">31×</span></td></tr>' +
+            '<tr><td>20-Tap Burst Throughput</td><td class="num"><strong>' + fmt(sim.tap_burst_20_tps, 2) + ' TPS</strong> (' + fmt(sim.tap_burst_20_ms, 1) + ' ms)</td><td><span class="pill pill-green">19.2×</span></td></tr>' +
+            '<tr><td>v0.6.0 <code>hello</code> / <code>ping</code></td><td class="num"><strong>' + fmt(sim.v06_hello_ms, 2) + ' ms</strong> / <strong>' + fmt(sim.v06_ping_ms, 2) + ' ms</strong></td><td><span class="pill pill-cyan">Zero WDA</span></td></tr>' +
+            '<tr><td>Real USB Apple Vision OCR</td><td class="num"><strong>' + fmt(v05.vision_ocr_engine_ms, 0) + ' ms</strong> engine (' + fmt(v05.vision_ocr_total_ms_p50, 2) + ' ms total)</td><td><span class="pill pill-cyan">18 nodes</span></td></tr>' +
+            '<tr><td>Real USB <code>reflex.set_rules</code></td><td class="num"><strong>' + fmt(v06.reflex_arm_ms_p50, 2) + ' ms</strong> armed</td><td><span class="pill pill-cyan">v0.6.0</span></td></tr>' +
+          '</tbody></table></div>' +
+        '</div>' +
+        '<div class="panel">' +
+          '<h3 class="panel-title">iOS 27.0.1 Linux CoreDevice Status</h3>' +
+          '<p class="panel-sub" style="margin-bottom:10px;">Verified online &amp; zero-regression — explicitly separated from iOS 26.6 benchmarks</p>' +
+          '<p style="margin:0 0 10px;color:var(--text-muted);font-size:13px;">' + esc(ios.ios_27_coredevice_note) + '</p>' +
+          '<div class="table-wrap"><table><tbody>' +
+            '<tr><td>Linux iOS Slots Online</td><td class="num"><strong>3 / 3</strong></td><td><span class="pill pill-green">Online</span></td></tr>' +
+            '<tr><td>iPhone 16 Pro &amp; iPhone Air</td><td class="num">iOS 27.0.1</td><td><span class="pill pill-cyan">CoreDevice</span></td></tr>' +
+            '<tr><td>iPad mini (A17 Pro)</td><td class="num">iOS 26.1</td><td><span class="pill pill-muted">Ready</span></td></tr>' +
+            '<tr><td>Published iOS 27.0.1 Latency Bench</td><td class="num">Not yet</td><td><span class="pill pill-warn">Caveated</span></td></tr>' +
+          '</tbody></table></div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderChrome() {
+    var c156 = state.data.chrome_browser_v2;
+    var c159 = state.data.chrome_159_v06;
+    var p = c159.primitives_ms;
+    var edge = c159.live_edge_startup_s;
+    var mcp = c159.live_console_mcp_telemetry_ms;
+
+    var body = "";
+    if (state.chromeSub === "chrome156") {
+      body =
+        '<div class="panel">' +
+          '<div class="panel-head"><div><h2 class="panel-title">Google Chrome 156.0.8078.80 — 10-Arena v2.0 Comparison</h2><p class="panel-sub">Headless 1280×800 (macOS arm64) · Fair-Play Audit PASS (15/15, checksum 73db61eb) · Per-row scale.</p></div></div>' +
+          '<div class="legend"><span class="legend-item"><span class="swatch" style="background:var(--baseline)"></span>Sequential WebDriver/CDP (4/10 passed)</span><span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>DDP2 Browser v0.4.0 (10/10 passed)</span></div>' +
+          renderDualBarSvg({
+            ariaLabel: "Chrome 156 10-arena benchmark",
+            rows: [
+              { label: "Session Attach", sub: "Lower is better", baseVal: c156.attach_ms.baseline, ddpVal: c156.attach_ms.ddp2, baseText: fmt(c156.attach_ms.baseline, 2) + " ms", ddpText: fmt(c156.attach_ms.ddp2, 2) + " ms", badge: fmt(c156.attach_ms.speedup, 2) + "×" },
+              { label: "Tap Latency (p50)", sub: "Lower is better", baseVal: c156.tap_p50_ms.baseline, ddpVal: c156.tap_p50_ms.ddp2, baseText: fmt(c156.tap_p50_ms.baseline, 2) + " ms", ddpText: fmt(c156.tap_p50_ms.ddp2, 2) + " ms", badge: fmt(c156.tap_p50_ms.speedup, 1) + "×", badgeTone: "green" },
+              { label: "20-Tap Burst (Higher Better)", sub: "Throughput TPS", baseVal: c156.burst_20_tap_tps.baseline, ddpVal: c156.burst_20_tap_tps.ddp2, baseText: fmt(c156.burst_20_tap_tps.baseline, 2) + " TPS", ddpText: fmt(c156.burst_20_tap_tps.ddp2, 2) + " TPS", badge: fmt(c156.burst_20_tap_tps.speedup, 2) + "×", ddpColor: "var(--green)" },
+              { label: "Reaction Tree (Mean)", sub: "Lower is better", baseVal: c156.reaction_mean_ms.baseline, ddpVal: c156.reaction_mean_ms.ddp2, baseText: fmt(c156.reaction_mean_ms.baseline, 2) + " ms", ddpText: fmt(c156.reaction_mean_ms.ddp2, 2) + " ms", badge: fmt(c156.reaction_mean_ms.speedup, 1) + "×", badgeTone: "green" },
+              { label: "Unicode Input", sub: "Lower is better", baseVal: c156.unicode_ms.baseline, ddpVal: c156.unicode_ms.ddp2, baseText: fmt(c156.unicode_ms.baseline, 2) + " ms", ddpText: fmt(c156.unicode_ms.ddp2, 2) + " ms", badge: fmt(c156.unicode_ms.speedup, 1) + "×" },
+              { label: "Moving Target Lag", sub: "DDP2 5/5 hits vs Baseline 0/5 hits", baseVal: c156.moving_target_lag_ms.baseline, ddpVal: c156.moving_target_lag_ms.ddp2, baseText: c156.moving_target_lag_ms.baseline + " ms (0/5)", ddpText: c156.moving_target_lag_ms.ddp2 + " ms (5/5)", baseFail: true, badge: fmt(c156.moving_target_lag_ms.speedup, 1) + "×", badgeTone: "green" },
+              { label: "15k Log Storm Captured", sub: "Higher is better (0% vs 33.4% dropped)", baseVal: c156.log_storm_15k.baseline_captured, ddpVal: c156.log_storm_15k.ddp2_captured, baseText: fmt(c156.log_storm_15k.baseline_captured, 0) + " (-33.4%)", ddpText: fmt(c156.log_storm_15k.ddp2_captured, 0) + " (0%)", badge: "100%", badgeTone: "green", ddpColor: "var(--green)" }
+            ]
+          }) +
+        '</div>';
+    } else {
+      body =
+        '<div class="panel">' +
+          '<div class="panel-head"><div><h2 class="panel-title">Chrome 159.0.8154.107 — DDP2 v0.5.0–v0.6.0 Sub-4 ms Primitives</h2><p class="panel-sub">Linux headless 1280×720 · Shared 0–4 ms scale (Shadow DOM, same-origin iframe, paintOrder occlusion culling, persistent reflex).</p></div></div>' +
+          renderSingleBarSvg({
+            ariaLabel: "Chrome 159 v0.6.0 sub-4ms primitives",
+            maxVal: 4.0,
+            rows: [
+              { label: "reflex.set_rules (cookie modal)", val: p.reflex_cookie_modal_ms, text: fmt(p.reflex_cookie_modal_ms, 3) + " ms (0.779 ms push, 10/10)", color: "var(--green)" },
+              { label: "console_error push", val: p.console_error_push_ms, text: fmt(p.console_error_push_ms, 3) + " ms", color: "var(--green)" },
+              { label: "hello session attach", val: p.hello_ms, text: fmt(p.hello_ms, 3) + " ms", color: "var(--green)" },
+              { label: "input.act_on (Shadow DOM)", val: p.input_act_on_shadow_dom_ms, text: fmt(p.input_act_on_shadow_dom_ms, 3) + " ms", color: "var(--accent)" },
+              { label: "network_error HTTP 500 push", val: p.network_error_http500_ms, text: fmt(p.network_error_http500_ms, 3) + " ms", color: "var(--accent)" },
+              { label: "ui.tree (Shadow + iframe + culling)", val: p.ui_tree_shadow_iframe_ms, text: fmt(p.ui_tree_shadow_iframe_ms, 2) + " ms (10 nodes)", color: "var(--accent)" },
+              { label: "ui.tree_diff (1-node delta)", val: p.ui_tree_diff_1node_ms, text: fmt(p.ui_tree_diff_1node_ms, 3) + " ms (278 B, -97.84%)", color: "var(--accent)" },
+              { label: "ui.tree_diff (unchanged)", val: p.ui_tree_diff_unchanged_ms, text: fmt(p.ui_tree_diff_unchanged_ms, 3) + " ms (93 B, -99.28%)", color: "var(--accent)" },
+              { label: "navigation event", val: p.navigation_ms, text: fmt(p.navigation_ms, 3) + " ms", color: "var(--accent)" }
+            ]
+          }) +
+        '</div>' +
+        '<div class="two-col">' +
+          '<div class="panel">' +
+            '<h3 class="panel-title">Live Edge Startup (Queued → Ready)</h3>' +
+            '<p class="panel-sub" style="margin-bottom:10px;">First frame at 4.23 s · Device ready at 6.45 s vs 25.27 s baseline</p>' +
+            renderDualBarSvg({
+              labelW: 165,
+              ariaLabel: "Live Chrome Edge Startup",
+              rows: [
+                { label: "Device Ready (s)", sub: "First frame: 4.23 s", baseVal: edge.baseline_ready_s, ddpVal: edge.ddp2_ready_s, baseText: fmt(edge.baseline_ready_s, 2) + " s", ddpText: fmt(edge.ddp2_ready_s, 2) + " s", badge: fmt(edge.speedup, 2) + "×", badgeTone: "green" }
+              ]
+            }) +
+          '</div>' +
+          '<div class="panel">' +
+            '<h3 class="panel-title">Live Chrome 159 Console MCP Telemetry</h3>' +
+            '<p class="panel-sub" style="margin-bottom:10px;">Live production end-to-end tool round-trip latencies</p>' +
+            '<div class="table-wrap"><table><tbody>' +
+              '<tr><td>Installs check</td><td class="num"><strong>' + fmt(mcp.installs_ms, 1) + ' ms</strong></td></tr>' +
+              '<tr><td>UI tree</td><td class="num"><strong>' + fmt(mcp.ui_tree_ms, 1) + ' ms</strong></td></tr>' +
+              '<tr><td>Console logs</td><td class="num"><strong>' + fmt(mcp.logs_ms, 1) + ' ms</strong></td></tr>' +
+              '<tr><td>Network capture</td><td class="num"><strong>' + fmt(mcp.network_ms, 1) + ' ms</strong></td></tr>' +
+              '<tr><td>Screenshot (1920×1080)</td><td class="num"><strong>' + fmt(mcp.screenshot_1080p_ms, 1) + ' ms</strong></td></tr>' +
+            '</tbody></table></div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    return (
+      '<div class="kpi-grid">' +
+        '<div class="kpi-card"><div class="kpi-label">Chrome 156 10-Arena</div><div class="kpi-value green">10/10 vs 4/10</div><div class="kpi-sub">Tap 0.95 vs 16.60 ms (17.5×) · 31.1× lower lag</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Chrome 159 hello / reflex</div><div class="kpi-value green">0.453 / 0.200 ms</div><div class="kpi-sub">ui.tree 1.86 ms · ui.tree_diff -99.28% (93 B)</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Live Edge Ready</div><div class="kpi-value">6.45 s vs 25.27 s</div><div class="kpi-sub">3.92× faster (-74.5%) · 4.23 s first frame</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Live MCP UI Tree</div><div class="kpi-value">14.4 ms</div><div class="kpi-sub">Logs 46.9 ms · Net 71.0 ms · 1080p shot 239.3 ms</div></div>' +
+      '</div>' +
+      '<div style="margin-bottom:14px;">' +
+        '<div class="seg" role="group" aria-label="Chrome benchmark view">' +
+          '<button type="button" data-chrome-sub="chrome156" class="' + (state.chromeSub === "chrome156" ? "active" : "") + '">Chrome 156 — 10-Arena v2.0</button>' +
+          '<button type="button" data-chrome-sub="chrome159" class="' + (state.chromeSub === "chrome159" ? "active" : "") + '">Chrome 159 — v0.6.0 Primitives &amp; Live Cloud</button>' +
+        '</div>' +
+      '</div>' +
+      body
+    );
+  }
+
+  function renderWindowsGpu() {
+    var win = state.data.windows_gpu_desktop_note;
+    var t4 = win.live_e2e_tesla_t4;
+    var l4 = win.l4_support;
+    var guard = win.idle_gpu_cost_guard;
+    var boot = win.serverless_cold_boot_s;
+
+    return (
+      '<div class="kpi-grid">' +
+        '<div class="kpi-card"><div class="kpi-label">Tesla T4 Live E2E</div><div class="kpi-value green">' + esc(t4.verdict) + ' (' + esc(t4.checkpoints_passed) + ')</div><div class="kpi-sub">' + esc(t4.wall_time_display) + ' wall · ' + fmt(t4.archived_replay_s, 1) + ' s archived replay</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">NVIDIA L4 Status</div><div class="kpi-value warn">Template-Only</div><div class="kpi-sub">Serverless IaC only · zero live L4 E2E run recorded</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Idle GPU Compute Cost</div><div class="kpi-value green">$0.00 / hr</div><div class="kpi-sub">' + esc(guard.terminated_vms) + ' cloud GPU VMs TERMINATED · zero_idle_compliant</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Appium Desktop Claim</div><div class="kpi-value neutral">None Claimed</div><div class="kpi-sub">No head-to-head Appium-desktop benchmark in dataset</div></div>' +
+      '</div>' +
+      '<div class="banner banner-warn"><div><strong>Honest Scope Boundary:</strong> Live GPU desktop verification ran exclusively on <strong>Windows Server 2022 + NVIDIA Tesla T4</strong> (ephemeral VM &amp; firewall rule deleted immediately post-test). <strong>NVIDIA L4</strong> is supported in serverless cloud IaC templates only (no live L4 E2E run). GCE <code>instances.suspend/resume</code> is <strong>CPU+KVM-only</strong> and not supported on GPU VMs.</div></div>' +
+      '<div class="two-col">' +
+        '<div class="panel">' +
+          '<h3 class="panel-title">Live Verified Proof — Windows 2022 + Tesla T4</h3>' +
+          '<p class="panel-sub" style="margin-bottom:10px;">Full-stack recorded live production E2E verification</p>' +
+          '<div class="table-wrap"><table><tbody>' +
+            '<tr><td>OS / GPU</td><td class="mono"><strong>' + esc(t4.os) + ' · ' + esc(t4.gpu) + '</strong></td></tr>' +
+            '<tr><td>Verdict</td><td><span class="pill pill-green">' + esc(t4.verdict) + ' · ' + esc(t4.checkpoints_passed) + ' checkpoints</span></td></tr>' +
+            '<tr><td>Wall / Replay</td><td class="mono">' + esc(t4.wall_time_display) + ' (' + fmt(t4.archived_replay_s, 1) + ' s archived)</td></tr>' +
+            '<tr><td>Capture &amp; Encode</td><td class="mono">' + esc(t4.capture_pipeline) + '</td></tr>' +
+            '<tr><td>Hardware Input</td><td>' + esc(t4.input_pipeline) + '</td></tr>' +
+            '<tr><td>Post-Test Cleanup</td><td>' + esc(t4.post_test_state) + '</td></tr>' +
+          '</tbody></table></div>' +
+        '</div>' +
+        '<div class="panel">' +
+          '<h3 class="panel-title">L4 Template-Only &amp; Zero-Idle Cost Guard</h3>' +
+          '<p class="panel-sub" style="margin-bottom:10px;">Verified serverless scale-to-zero compliance</p>' +
+          '<div class="table-wrap"><table><tbody>' +
+            '<tr><td>NVIDIA L4 Support</td><td><span class="pill pill-warn">IaC Template-Only</span> (live_e2e_recorded: false)</td></tr>' +
+            '<tr><td>Cloud Farm GPU VMs</td><td class="mono"><strong>' + esc(guard.terminated_vms) + ' TERMINATED</strong> (0 ephemeral running)</td></tr>' +
+            '<tr><td>Idle GPU Compute</td><td class="mono" style="color:var(--green);font-weight:700;">$0.00 / hr</td></tr>' +
+            '<tr><td>Lifecycle API Flag</td><td class="mono">zero_idle_compliant: true</td></tr>' +
+            '<tr><td>L4 Note</td><td style="color:var(--text-muted);">' + esc(l4.note) + '</td></tr>' +
+          '</tbody></table></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="panel">' +
+        '<div class="panel-head"><div><h2 class="panel-title">Serverless Cloud Cold Boot Ranges (Upper-Bound Seconds, Lower Is Better)</h2><p class="panel-sub">' + esc(boot.caveat) + '</p></div></div>' +
+        '<div class="legend"><span class="legend-item"><span class="swatch" style="background:var(--baseline)"></span>Legacy Cold Stop/Start (Upper Bound)</span><span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>Optimized Startup (Upper Bound)</span></div>' +
+        renderDualBarSvg({
+          ariaLabel: "Serverless cloud cold boot comparison",
+          sharedMax: 180,
+          ticks: [0, 45, 90, 135, 180],
+          tickFmt: function (t) { return t + "s"; },
+          rows: [
+            { label: "CPU + KVM Emulator", sub: "QuickBoot + GCE suspend/resume (CPU+KVM only)", baseVal: boot.cpu_kvm_cold_stop_start_range[1], ddpVal: boot.cpu_kvm_suspend_resume_range[1], baseText: "82–165 s", ddpText: "7–12.5 s", badge: "~7–13×", badgeTone: "green" },
+            { label: "GPU Cloud VM Cold", sub: "GCE suspend/resume not supported on GPU VMs", baseVal: boot.gpu_legacy_cold_range[1], ddpVal: boot.gpu_cold_range[1], baseText: "87–170 s", ddpText: "35–59 s", badge: "~2.5–3×", badgeTone: "cyan" }
+          ]
+        }) +
+      '</div>'
+    );
+  }
+
+  function renderMicrobench() {
+    var cm = state.data.compiled_native_micro;
+    var fq = cm.filter_ui_tree_query_1000_nodes;
+    var mux = cm.cmaf_segment_mux_ms_p50;
+    var ws = cm.ws_relay_mib_per_s;
+    var ed = cm.edge_daemon_native;
+
+    return (
+      '<div class="kpi-grid">' +
+        '<div class="kpi-card"><div class="kpi-label">QuickJS Sandbox Startup</div><div class="kpi-value green">81 µs / 298 µs</div><div class="kpi-sub">Local arm64 / Cloud GKE · live HTTP 5.55 ms exec</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">filter_ui_tree_query</div><div class="kpi-value green">139.3 µs / 18.0 ms</div><div class="kpi-sub">-99.7% (1k nodes) · 5.1× faster &amp; -92.7% live</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">damage_settle / Policy*</div><div class="kpi-value">289.7 µs / 94.7 ns</div><div class="kpi-sub">Local CPU microbenches (not streaming FPS)</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">CMAF Mux / WS Relay</div><div class="kpi-value green">20.4× / 4.19×</div><div class="kpi-sub">32 µs mux (-73% RSS) · 3,844.5 MiB/s WS relay</div></div>' +
+      '</div>' +
+      '<div class="banner banner-info"><div><strong>Strict Unit-Matched Scales:</strong> Local release CPU microbenchmarks (<code>damage_settle</code>, <code>policy eval</code>, <code>CMAF mux</code>, <code>local QuickJS</code>) are explicitly labeled and paired with live cloud GKE / production HTTP numbers wherever applicable. Zero AGPL/GPL crates.</div></div>' +
+      '<div class="panel">' +
+        '<div class="panel-head"><div><h2 class="panel-title">Sub-Millisecond Kernels (Shared 0–300 µs Scale, Lower Is Better)</h2><p class="panel-sub">QuickJS enforces 32 MiB heap, 512 KiB stack, 64 KiB source, 30 s deadline, zero fs/net/env/eval.</p></div></div>' +
+        renderSingleBarSvg({
+          ariaLabel: "Sub-millisecond native runtime kernels",
+          maxVal: 300,
+          rows: [
+            { label: "QuickJS 100-step loop (local arm64)", val: cm.quickjs_sandbox_100_step_loop_us_p50.local_arm64, text: "45 µs", color: "var(--green)" },
+            { label: "QuickJS startup (local arm64)", val: cm.quickjs_sandbox_startup_us_p50.local_arm64, text: "81 µs", color: "var(--green)" },
+            { label: "1,000 policy evals (94.7 ns each)", val: 94.7, text: "94.7 µs (200k trials)*", color: "var(--green)" },
+            { label: "filter_ui_tree_query (1,000 nodes)", val: fq.latency_us, text: "139.33 µs (106 KB → 347 B, -99.7%)", color: "var(--accent)" },
+            { label: "QuickJS 100-step loop (cloud GKE)", val: cm.quickjs_sandbox_100_step_loop_us_p50.cloud_linux_gke, text: "142 µs", color: "var(--accent)" },
+            { label: "damage_settle 1080p BGRA (8×8 tiles)", val: cm.damage_settle_1080p_bgra.latency_us, text: "289.7 µs (3,452 fps eq.)*", color: "var(--accent)" },
+            { label: "QuickJS startup (cloud GKE)", val: cm.quickjs_sandbox_startup_us_p50.cloud_linux_gke, text: "298 µs (live HTTP: 23 ms / 5.55 ms exec)", color: "var(--accent)" }
+          ]
+        }) +
+      '</div>' +
+      '<div class="panel">' +
+        '<div class="panel-head"><div><h2 class="panel-title">Native vs Baseline Head-to-Head Pairs (Per-Row Scale)</h2><p class="panel-sub">Live production filtered UI tree, CMAF segment muxing, peak RSS, and zero-copy WS relay.</p></div></div>' +
+        '<div class="legend"><span class="legend-item"><span class="swatch" style="background:var(--baseline)"></span>Baseline (Full Tree / Python)</span><span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>Compiled Native Kernel</span></div>' +
+        renderDualBarSvg({
+          ariaLabel: "Native runtime head-to-head pairs",
+          rows: [
+            { label: "Live Prod /v1/ui-tree?query=", sub: "1,434 B (3 nodes) vs 19,525 B (64 nodes)", baseVal: fq.prod_live_full_ms, ddpVal: fq.prod_live_query_ms, baseText: fmt(fq.prod_live_full_ms, 1) + " ms", ddpText: fmt(fq.prod_live_query_ms, 1) + " ms", badge: fmt(fq.prod_live_speedup, 1) + "×", badgeTone: "green" },
+            { label: "CMAF Segment Mux (p50, µs)", sub: "Native throughput: 13,558.7 seg/s", baseVal: mux.python_ms * 1000, ddpVal: mux.native_ms * 1000, baseText: "652 µs", ddpText: "32 µs", badge: fmt(mux.speedup, 1) + "×", badgeTone: "green" },
+            { label: "CMAF Recorder Peak RSS", sub: "Lower memory footprint", baseVal: mux.python_rss_mib, ddpVal: mux.native_rss_mib, baseText: fmt(mux.python_rss_mib, 2) + " MiB", ddpText: fmt(mux.native_rss_mib, 2) + " MiB", badge: "-" + fmt(mux.rss_reduction_pct, 0) + "%", badgeTone: "green" },
+            { label: "WS Relay Throughput (Higher Better)", sub: "Zero-copy relay MiB/s", baseVal: ws.python, ddpVal: ws.native, baseText: fmt(ws.python, 1) + " MiB/s", ddpText: fmt(ws.native, 1) + " MiB/s", badge: fmt(ws.speedup, 2) + "×", badgeTone: "green", ddpColor: "var(--green)" }
+          ]
+        }) +
+      '</div>' +
+      '<div class="panel">' +
+        '<h3 class="panel-title">Single-Binary Compiled Edge Host Daemon</h3>' +
+        '<div class="table-wrap"><table><thead><tr><th>Metric</th><th class="num">Measured</th><th>Delta vs Python</th></tr></thead><tbody>' +
+          '<tr><td>Cold startup</td><td class="num"><strong>' + fmt(ed.cold_startup_ms, 2) + ' ms</strong></td><td><span class="pill pill-green">' + fmt(ed.startup_speedup_vs_python, 1) + '× faster</span></td></tr>' +
+          '<tr><td>Time to ready</td><td class="num"><strong>' + fmt(ed.ready_ms, 2) + ' ms</strong></td><td><span class="pill pill-green">' + fmt(ed.ready_speedup_vs_python, 1) + '× faster</span></td></tr>' +
+          '<tr><td>Idle RSS memory</td><td class="num"><strong>' + fmt(ed.idle_rss_mib_range[0], 2) + '–' + fmt(ed.idle_rss_mib_range[1], 2) + ' MiB</strong></td><td><span class="pill pill-cyan">7.0×–8.6× lower</span></td></tr>' +
+          '<tr><td>4-subscriber H.264 WS fan-out</td><td class="num"><strong>' + fmt(ed.ws_fanout_4sub_mib_per_s, 1) + ' MiB/s</strong></td><td><span class="pill pill-green">' + fmt(ed.ws_fanout_speedup, 1) + '× higher (24.8 Gbps)</span></td></tr>' +
+        '</tbody></table></div>' +
+      '</div>'
+    );
+  }
+
+  function render() {
+    var root = document.getElementById("view-root");
+    if (!state.data) {
+      root.innerHTML = '<div class="panel">Loading verified dataset...</div>';
+      return;
+    }
+
+    var tabBtns = document.querySelectorAll("#tablist [data-tab]");
+    tabBtns.forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-tab") === state.activeTab ? "true" : "false");
+    });
+
+    if (state.activeTab === "speedrun") root.innerHTML = renderSpeedrun();
+    else if (state.activeTab === "android-fleet") root.innerHTML = renderAndroidFleet();
+    else if (state.activeTab === "pixel-6a") root.innerHTML = renderPixel6a();
+    else if (state.activeTab === "ios") root.innerHTML = renderIos();
+    else if (state.activeTab === "chrome") root.innerHTML = renderChrome();
+    else if (state.activeTab === "windows-gpu") root.innerHTML = renderWindowsGpu();
+    else if (state.activeTab === "microbench") root.innerHTML = renderMicrobench();
+
+    bindDynamicEvents();
+  }
+
+  function bindDynamicEvents() {
+    var srSort = document.getElementById("sr-sort");
+    if (srSort) {
+      srSort.addEventListener("change", function () {
+        state.speedrunSort = srSort.value;
+        state.speedrunSelected = 0;
+        render();
+      });
+    }
+
+    document.querySelectorAll("[data-sr-scale]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.speedrunScale = btn.getAttribute("data-sr-scale");
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-fleet-sub]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.fleetSub = btn.getAttribute("data-fleet-sub");
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-chrome-sub]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.chromeSub = btn.getAttribute("data-chrome-sub");
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-jump-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchTab(btn.getAttribute("data-jump-tab"));
+      });
+    });
+
+    if (state.activeTab === "speedrun") {
+      document.querySelectorAll(".bar-row[data-row-idx]").forEach(function (g) {
+        function selectRow() {
+          var idx = parseInt(g.getAttribute("data-row-idx"), 10);
+          if (!isNaN(idx) && idx !== state.speedrunSelected) {
+            state.speedrunSelected = idx;
+            render();
+          }
+        }
+        g.addEventListener("click", selectRow);
+        g.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectRow(); }
+        });
+      });
+    }
+  }
+
+  function switchTab(tabId) {
+    if (VALID_TABS.indexOf(tabId) === -1) tabId = "speedrun";
+    state.activeTab = tabId;
+    if (history.replaceState) {
+      try { history.replaceState(null, "", "#" + tabId); } catch (e) {}
+    }
+    render();
+  }
+
+  function triggerDownload(filename, content, mime) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? "" : v);
+    if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function buildFallbackCsv(d) {
+    var rows = [["category", "metric", "baseline", "ddp2", "note"]];
+    d.speedrun_v21_fair.per_arena_wall_ms_p50.forEach(function (a) {
+      rows.push(["speedrun_v21_fair", a.arena + "_wall_ms_p50", a.appium_ms, a.ddp2_ms, a.note || a.detail || ""]);
+    });
+    var af = d.android_fleet_v1.metrics;
+    rows.push(["android_fleet_v1", "cold_attach_hot_ms_p50", af.cold_attach_ms_p50.appium, af.cold_attach_ms_p50.ddp2_hot, "10-phone fleet v0.2.0"]);
+    rows.push(["android_fleet_v1", "cold_attach_cold_ms_p50", af.cold_attach_ms_p50.appium, af.cold_attach_ms_p50.ddp2_cold, "10-phone fleet v0.2.0"]);
+    rows.push(["android_fleet_v1", "tap_0ms_ms_p50", af.tap_0ms_ms_p50.appium, af.tap_0ms_ms_p50.ddp2, ""]);
+    rows.push(["android_fleet_v1", "unicode_input_ms_p50", af.unicode_input_ms_p50.appium, af.unicode_input_ms_p50.ddp2, ""]);
+    rows.push(["single_device_pixel_6a_v030", "hello_attach_ms_p50", d.single_device_pixel_6a_v030.hello_attach_ms_p50.appium, d.single_device_pixel_6a_v030.hello_attach_ms_p50.ddp2, "Single Pixel 6a v0.3.0"]);
+    return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\n") + "\n";
+  }
+
+  function setupStaticEvents() {
+    document.getElementById("btn-theme").addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    document.querySelectorAll("#tablist [data-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchTab(btn.getAttribute("data-tab"));
+      });
+    });
+
+    document.getElementById("btn-dl-json").addEventListener("click", function () {
+      if (!state.data) return;
+      triggerDownload("ddp-bench-benchmarks.json", JSON.stringify(state.data, null, 2) + "\n", "application/json");
+      showToast("Downloaded ddp-bench-benchmarks.json");
+    });
+
+    document.getElementById("btn-dl-csv").addEventListener("click", function () {
+      fetch("./benchmarks.csv")
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+        .then(function (txt) {
+          triggerDownload("ddp-bench-benchmarks.csv", txt, "text/csv;charset=utf-8");
+          showToast("Downloaded ddp-bench-benchmarks.csv");
+        })
+        .catch(function () {
+          if (!state.data) return;
+          triggerDownload("ddp-bench-benchmarks.csv", buildFallbackCsv(state.data), "text/csv;charset=utf-8");
+          showToast("Downloaded ddp-bench-benchmarks.csv (local fallback)");
+        });
+    });
+
+    document.getElementById("btn-expand-all").addEventListener("click", function () {
+      state.allExpanded = !state.allExpanded;
+      document.querySelectorAll("details.caveat-item").forEach(function (d) { d.open = state.allExpanded; });
+      document.getElementById("btn-expand-all").textContent = state.allExpanded ? "Collapse All" : "Expand All";
+    });
+
+    document.getElementById("btn-copy-bibtex").addEventListener("click", function () {
+      var txt = document.getElementById("bibtex-source").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { showToast("BibTeX copied to clipboard"); });
+      } else {
+        showToast("Select and copy BibTeX from section 7");
+      }
+    });
+
+    window.addEventListener("hashchange", function () {
+      var h = (location.hash || "").replace(/^#/, "");
+      if (VALID_TABS.indexOf(h) !== -1) switchTab(h);
+    });
+  }
+
+  function loadData() {
+    var fallbackEl = document.getElementById("fallback-data");
+    var fallbackData = null;
+    try { fallbackData = JSON.parse(fallbackEl.textContent); } catch (e) {}
+
+    fetch("./benchmarks.json")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (json) {
+        state.data = json;
+        render();
+      })
+      .catch(function () {
+        state.data = fallbackData;
+        render();
+      });
+  }
+
+  initTheme();
+  setupStaticEvents();
+  var initHash = (location.hash || "").replace(/^#/, "");
+  if (VALID_TABS.indexOf(initHash) !== -1) state.activeTab = initHash;
+  loadData();
+})();
+</script>
+</body>
+</html>

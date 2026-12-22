@@ -1,29 +1,102 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "suite": "duzz-bench v2.0 / v2.1-fair",
   "protocol": "duzz-device/2 (DDP2)",
-  "generated_from": "Verified hardware and cloud runtime measurements (public-safe aggregate export; no customer identifiers, hostnames, serials, internal crate paths, or commit metadata).",
+  "generated_from": "Verified hardware and cloud runtime measurements (public-safe aggregate export; no customer identifiers, hostnames, serials, internal paths, or commit metadata).",
   "android_fleet_v1": {
-    "description": "10 real Android phones (Android 13, 16, and 17; Samsung and Google Pixel) executed in parallel. Baseline is best-case loopback Appium 3.8.0 (127.0.0.1:4723, zero WAN/TLS).",
+    "description": "10 real Android phones (Android 13, 16, and 17; Samsung and Google Pixel) executed in parallel (68.83 s wall). Baseline is best-case loopback Appium 3.8.0 (127.0.0.1:4723, zero WAN/TLS).",
     "device_count": 10,
     "script_version": "v1.0-fleet",
     "metrics": {
-      "cold_attach_ms_p50": { "appium": 2199.98, "ddp2_hot": 218.53, "ddp2_cold": 522.67, "speedup_hot": 10.07, "speedup_cold": 4.21 },
-      "tap_0ms_ms_p50": { "appium": 66.36, "ddp2": 4.21, "speedup": 15.76 },
-      "tap_35ms_ms_p50": { "appium": 90.61, "ddp2": 44.05, "speedup": 2.06 },
-      "unicode_input_ms_p50": { "appium": 581.58, "ddp2": 14.87, "speedup": 39.11 },
-      "reaction_tree_ms_p50": { "appium": 186.5, "ddp2": 46.0, "speedup": 4.05 },
-      "storm_tap_ms_p50": { "appium": 82.31, "ddp2": 47.67, "speedup": 1.73 },
-      "burst_20_tap_tps_p50": { "appium": 17.74, "ddp2": 62.30, "speedup": 3.51 },
-      "sine_curve_500ms_hz_p50": { "appium": 86.03, "ddp2": 221.56, "speedup": 2.58, "android_17_appium_min_hz": 33.51 },
-      "scroll_item_42_ms_p50": { "appium": 11823.18, "ddp2": 5518.68, "speedup": 2.14 },
-      "log_storm_150k_single_read": { "appium_captured": 99415, "appium_dropped_pct": 33.72, "ddp2_captured": 150000, "ddp2_dropped_pct": 0.0, "caveat": "Single post-storm POST /se/log hits Appium's 10k ring cap. Streaming via mobile: startLogsBroadcast WS achieves 100% capture (see speedrun_v21_fair)." }
+      "cold_attach_ms_p50": {
+        "appium": 2199.98,
+        "appium_p95": 2690.20,
+        "ddp2_hot": 218.53,
+        "ddp2_cold": 522.67,
+        "speedup_hot": 10.07,
+        "speedup_cold": 4.21
+      },
+      "ping_ms_p50": {
+        "ddp2": 1.91
+      },
+      "tap_0ms_ms_p50": {
+        "appium": 66.36,
+        "appium_p95": 102.97,
+        "ddp2": 4.21,
+        "ddp2_p95": 8.69,
+        "speedup": 15.76
+      },
+      "tap_35ms_ms_p50": {
+        "appium": 90.61,
+        "ddp2": 44.05,
+        "speedup": 2.06,
+        "appium_delivery_delta_ms": 17.9,
+        "ddp2_delivery_delta_ms": 1.9,
+        "jitter_reduction": 9.4,
+        "ddp2_spatial_err_px": 0.02
+      },
+      "unicode_input_ms_p50": {
+        "appium": 581.58,
+        "ddp2": 14.87,
+        "speedup": 39.11
+      },
+      "reaction_tree_ms_p50": {
+        "appium": 186.5,
+        "ddp2": 46.0,
+        "speedup": 4.05
+      },
+      "storm_tap_ms_p50": {
+        "appium": 82.31,
+        "ddp2": 47.67,
+        "speedup": 1.73
+      },
+      "burst_20_tap_tps_p50": {
+        "appium": 17.74,
+        "appium_wall_ms": 1136.26,
+        "ddp2": 62.30,
+        "ddp2_wall_ms": 316.50,
+        "speedup": 3.51
+      },
+      "sine_curve_500ms_hz_p50": {
+        "appium": 86.03,
+        "appium_wall_ms": 1284.80,
+        "ddp2": 221.56,
+        "ddp2_wall_ms": 506.70,
+        "speedup": 2.58,
+        "android_17_appium_min_hz": 33.51,
+        "android_17_ddp2_hz_range": [219.1, 221.6],
+        "android_17_speedup": 6.5
+      },
+      "scroll_item_42_ms_p50": {
+        "appium": 11823.18,
+        "ddp2": 5518.68,
+        "speedup": 2.14
+      },
+      "log_storm_150k_single_read": {
+        "appium_captured": 99415,
+        "appium_dropped_pct": 33.72,
+        "appium_drain_ms_p50": 11.80,
+        "ddp2_captured": 150000,
+        "ddp2_dropped_pct": 0.0,
+        "ddp2_drain_ms_p50": 0.237,
+        "drain_speedup": 49.8,
+        "caveat": "Single post-storm POST /se/log hits Appium's 10k ring cap. Streaming via mobile: startLogsBroadcast WS achieves 100% capture (see speedrun_v21_fair)."
+      }
     }
   },
   "single_device_pixel_6a_v030": {
-    "description": "Separate single-device v0.3.0 hillclimb on Google Pixel 6a (Android 16). NOT a 10-phone fleet number.",
-    "hello_attach_ms_p50": { "appium": 2144.0, "ddp2": 3.82, "ddp2_min": 3.16, "speedup": 561 },
+    "description": "Separate single-device v0.3.0 hillclimb on Google Pixel 6a (Android 16). NOT a 10-phone fleet number (10-phone fleet v0.2.0 attach is 218.53 ms hot / 522.67 ms cold).",
+    "device": "Google Pixel 6a (Android 16)",
+    "ddp2_version": "duzz-device/2 v0.3.0",
+    "hello_attach_ms_p50": {
+      "appium": 2144.0,
+      "ddp2": 3.82,
+      "ddp2_min": 3.16,
+      "speedup": 561
+    },
     "ui_tree_ms_p50": 5.52,
+    "ui_tree_ms_min": 3.51,
+    "ui_tree_nodes": 64,
     "display_info_ms_p50": 0.81,
     "ping_ms_p50": 0.67,
     "ui_wait_for_detect_ms": 18.0
@@ -56,16 +129,92 @@
       "canvas_charge_arena_pass_pct": { "appium": 0.0, "appium_rounds": "3/12", "ddp2": 100.0, "ddp2_rounds": "12/12" }
     },
     "per_arena_wall_ms_p50": [
-      { "arena": "tap_accuracy", "appium_ms": 1209.2, "ddp2_ms": 256.9, "appium_pass_pct": 100, "ddp2_pass_pct": 75, "note": "3/4 DDP2 trials passed (1 Galaxy A36 miss); Appium 4/4." },
-      { "arena": "slingshot", "appium_ms": 1484.9, "ddp2_ms": 318.5, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "note": "Appium split /actions passes (10.6-11.3 px err vs 0.0 px); DELETE /actions does not auto-release stuck pointer." },
-      { "arena": "chord_multitouch", "appium_ms": 570.0, "ddp2_ms": 577.6, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "note": "Appium passes static 6-ptr single /actions; cross-turn & 2-finger re-tap fail HTTP 400 in uiautomator2-server v10.6.6." },
-      { "arena": "burst_curve", "appium_ms": 2848.0, "ddp2_ms": 721.2, "appium_pass_pct": 100, "ddp2_pass_pct": 100 },
-      { "arena": "log_storm", "appium_ms": 3113.2, "ddp2_ms": 2742.9, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "note": "Both capture 15,000/15,000 with Appium WS startLogsBroadcast enabled." },
-      { "arena": "reaction_tree", "appium_ms": 2430.1, "ddp2_ms": 708.2, "appium_pass_pct": 100, "ddp2_pass_pct": 100 },
-      { "arena": "inputs_full", "appium_ms": 19103.6, "ddp2_ms": 9525.0, "appium_pass_pct": 100, "ddp2_pass_pct": 100 },
-      { "arena": "moving_target", "appium_ms": 10518.1, "ddp2_ms": 1995.1, "appium_pass_pct": 100, "ddp2_pass_pct": 100, "note": "Matched 8 tries with 2-frame velocity prediction." },
-      { "arena": "observability", "appium_ms": 1728.4, "ddp2_ms": 998.9, "appium_pass_pct": 100, "ddp2_pass_pct": 100 },
-      { "arena": "canvas_charge", "appium_ms": 9376.6, "ddp2_ms": 6112.8, "appium_pass_pct": 0, "ddp2_pass_pct": 100, "note": "Appium ~700 ms GET /screenshot RTT overshoots the 70-85% sweet spot on 9/12 rounds." }
+      {
+        "arena": "tap_accuracy",
+        "appium_ms": 1209.2,
+        "ddp2_ms": 256.9,
+        "appium_pass_pct": 100,
+        "ddp2_pass_pct": 75,
+        "detail": "Delivery delta p50: 2.12 ms vs 22.00 ms (10.4x lower)",
+        "note": "3/4 DDP2 trials passed (1 Galaxy A36 miss); Appium 4/4 (100%). Disclosed explicitly."
+      },
+      {
+        "arena": "slingshot",
+        "appium_ms": 1484.9,
+        "ddp2_ms": 318.5,
+        "appium_pass_pct": 100,
+        "ddp2_pass_pct": 100,
+        "detail": "Spatial err: 0.0 px vs 10.6-11.3 px",
+        "note": "Appium split /actions passes (4.66x slower); DELETE /actions does not auto-release stuck pointer on crash."
+      },
+      {
+        "arena": "chord_multitouch",
+        "appium_ms": 570.0,
+        "ddp2_ms": 577.6,
+        "appium_pass_pct": 100,
+        "ddp2_pass_pct": 100,
+        "detail": "Static 6-pointer parity; stateful cross-turn fails on Appium",
+        "note": "Appium passes static 6-ptr single /actions; cross-request holds & 2-finger sequential re-tap fail HTTP 400 in uiautomator2-server v10.6.6."
+      },
+      {
+        "arena": "burst_curve",
+        "appium_ms": 2848.0,
+        "ddp2_ms": 721.2,
+        "appium_pass_pct": 100,
+        "ddp2_pass_pct": 100,
+        "detail": "124.6 TPS / 207.9 Hz vs 14.5 TPS / 84.8 Hz (8.6x TPS, 2.45x Hz)"
+      },
+      {
+        "arena": "log_storm",
+        "appium_ms": 3113.2,
+        "ddp2_ms": 2742.9,
+        "appium_pass_pct": 100,
+        "ddp2_pass_pct": 100,
+        "detail": "15,000/15,000 parity; storm tap delta 2.2 ms vs 18.9 ms (8.6x)",
+        "note": "Both capture 15,000/15,000 with Appium WS mobile: startLogsBroadcast enabled."
+      },
+      {
+        "arena": "reaction_tree",
+        "appium_ms": 2430.1,
+        "ddp2_ms": 708.2,
+        "appium_pass_pct": 100,
+        "ddp2_pass_pct": 100,
+        "detail": "Reaction time p50: 40.0 ms vs 682.0 ms (17.1x faster)"
+      },
+      {
+        "arena": "inputs_full",
+        "appium_ms": 19103.6,
+        "ddp2_ms": 9525.0,
+        "appium_pass_pct": 100,
+        "ddp2_pass_pct": 100,
+        "detail": "Unicode, clear, 60-item scroll, double-tap, long-press, pinch (2.01x)"
+      },
+      {
+        "arena": "moving_target",
+        "appium_ms": 10518.1,
+        "ddp2_ms": 1995.1,
+        "appium_pass_pct": 100,
+        "ddp2_pass_pct": 100,
+        "detail": "Lag p50: 63.2 ms vs 84.2 ms (5.27x faster wall)",
+        "note": "Matched 8 tries with 2-frame velocity + wall-bounce prediction."
+      },
+      {
+        "arena": "observability",
+        "appium_ms": 1728.4,
+        "ddp2_ms": 998.9,
+        "appium_pass_pct": 100,
+        "ddp2_pass_pct": 100,
+        "detail": "3/3 non-vision signals captured (http_500, exception, 600 ms jank)"
+      },
+      {
+        "arena": "canvas_charge",
+        "appium_ms": 9376.6,
+        "ddp2_ms": 6112.8,
+        "appium_pass_pct": 0,
+        "ddp2_pass_pct": 100,
+        "detail": "12/12 rounds (75.15-78.59%) vs 3/12 rounds (9/12 overshot)",
+        "note": "Appium ~700 ms GET /screenshot RTT overshoots the 70-85% sweet spot on 9/12 rounds."
+      }
     ]
   },
   "ios_real_iphone": {
@@ -83,12 +232,16 @@
       "target": "Real USB iPhone 16 Pro (iOS 26.6, 0 WDA control calls)",
       "session_attach_ms": 119.57,
       "display_info_ms": 109.82,
+      "display_info_pre_opt_ms": 117.40,
       "ping_ms_p50": 0.34,
+      "health_ms_p50": 0.99,
       "ui_tree_ms_p50": 272.48,
       "tap_burst_20_ms": 551.71,
       "tap_burst_20_tps": 36.25,
       "tap_burst_transport_ms": 1.71,
       "double_tap_ms_p50": 351.66,
+      "ui_wait_settled_ms_p50": 315.92,
+      "system_alert_check_ms_p50": 80.63,
       "vision_ocr_total_ms_p50": 261.55,
       "vision_ocr_engine_ms": 163.0
     },
@@ -98,21 +251,26 @@
       "display_info_ms": 5.13,
       "ping_ms_p50": 0.28,
       "ui_tree_ms_p50": 114.68,
+      "ui_tree_diff_unchanged_bytes": 140,
       "ui_tree_diff_unchanged_savings_pct": 98.45,
       "ui_tree_diff_1change_savings_pct": 64.4,
-      "reflex_arm_ms_p50": 4.56
+      "reflex_arm_ms_p50": 4.56,
+      "input_act_on_1rtt_ms": 687.12,
+      "input_act_on_wire_ms": 3.12
     },
     "simulator_native_daemon_v05": {
       "target": "iPhone 17 Simulator (iOS 26.4.1, zero-WDA native Swift daemon)",
       "tap_burst_20_ms": 224.1,
       "tap_burst_20_tps": 89.23,
       "ui_tree_ms_p50": 26.76,
-      "ui_tree_speedup_vs_wda": 31.0
+      "ui_tree_speedup_vs_wda": 31.0,
+      "v06_hello_ms": 7.61,
+      "v06_ping_ms": 0.34
     },
-    "ios_27_coredevice_note": "iOS 27.0.1 Linux CoreDevice slots (iPhone 16 Pro, iPhone Air) verified online and healthy with zero regressions using MIT-licensed CoreDevice stack; separate iOS 27.0.1 latency microbenchmarks are not yet published."
+    "ios_27_coredevice_note": "iOS 27.0.1 Linux CoreDevice slots (iPhone 16 Pro, iPhone Air; plus iPad mini A17 Pro on iOS 26.1) verified 3/3 online and healthy with zero regressions using MIT-licensed CoreDevice stack (zero AGPL/GPL); separate iOS 27.0.1 latency microbenchmarks are not yet published."
   },
   "chrome_browser_v2": {
-    "description": "Google Chrome 156 headless (1280x800) 10-arena v2.0 benchmark comparing sequential WebDriver/CDP vs DDP2 browser bridge v0.4.0.",
+    "description": "Google Chrome 156.0.8078.80 headless (1280x800, macOS arm64) 10-arena v2.0 benchmark comparing sequential WebDriver/CDP vs DDP2 browser bridge v0.4.0 (Fair-Play Audit PASS 15/15, checksum 73db61eb).",
     "attach_ms": { "baseline": 60.03, "ddp2": 13.29, "speedup": 4.52 },
     "tap_p50_ms": { "baseline": 16.60, "ddp2": 0.95, "speedup": 17.5 },
     "burst_20_tap_tps": { "baseline": 60.01, "ddp2": 134.28, "speedup": 2.24 },
@@ -122,19 +280,115 @@
     "moving_target_lag_ms": { "baseline": 218, "ddp2": 7, "speedup": 31.1 },
     "arenas_passed": { "baseline": "4/10", "ddp2": "10/10" }
   },
+  "chrome_159_v06": {
+    "description": "Google Chrome 159.0.8154.107 (Linux headless 1280x720) DDP2 v0.5.0-v0.6.0 primitives, live edge startup, and live Console MCP telemetry.",
+    "primitives_ms": {
+      "hello_ms": 0.453,
+      "ui_tree_shadow_iframe_ms": 1.86,
+      "ui_tree_diff_unchanged_ms": 3.311,
+      "ui_tree_diff_unchanged_bytes": 93,
+      "ui_tree_diff_unchanged_reduction_pct": 99.28,
+      "ui_tree_diff_1node_ms": 2.727,
+      "ui_tree_diff_1node_bytes": 278,
+      "ui_tree_diff_1node_reduction_pct": 97.84,
+      "reflex_cookie_modal_ms": 0.200,
+      "reflex_push_ms": 0.779,
+      "input_act_on_shadow_dom_ms": 1.012,
+      "console_error_push_ms": 0.202,
+      "network_error_http500_ms": 1.120,
+      "navigation_ms": 3.525,
+      "ui_wait_settled_ticking_clock_ms": 273,
+      "ui_wait_settled_250ms_fetch_ms": 454
+    },
+    "live_edge_startup_s": {
+      "baseline_ready_s": 25.27,
+      "ddp2_first_frame_s": 4.23,
+      "ddp2_ready_s": 6.45,
+      "speedup": 3.92,
+      "reduction_pct": 74.5
+    },
+    "live_console_mcp_telemetry_ms": {
+      "screenshot_1080p_ms": 239.3,
+      "ui_tree_ms": 14.4,
+      "logs_ms": 46.9,
+      "network_ms": 71.0,
+      "installs_ms": 9.3
+    }
+  },
   "compiled_native_micro": {
-    "description": "Compiled native runtime kernels (MIT/Apache-2.0, zero AGPL/GPL crates) powering sandboxed QuickJS scripting, UI tree filtering, dirty-rect settle detection, capability policy, and video segment muxing.",
+    "description": "Compiled native runtime kernels (MIT/Apache-2.0, zero AGPL/GPL crates) powering sandboxed QuickJS scripting, UI tree filtering, dirty-rect settle detection, capability policy, edge host daemon, and video segment muxing.",
     "quickjs_sandbox_startup_us_p50": { "local_arm64": 81, "cloud_linux_gke": 298 },
     "quickjs_sandbox_100_step_loop_us_p50": { "local_arm64": 45, "cloud_linux_gke": 142 },
-    "filter_ui_tree_query_1000_nodes": { "latency_us": 139.33, "bytes_before": 106377, "bytes_after": 347, "reduction_pct": 99.7, "prod_live_full_ms": 91.3, "prod_live_query_ms": 18.0, "prod_live_speedup": 5.1, "prod_live_reduction_pct": 92.7 },
-    "damage_settle_1080p_bgra": { "latency_us": 289.7, "effective_fps": 3452, "caveat": "Local CPU microbenchmark, not end-to-end streaming FPS." },
+    "quickjs_live_http_script": { "http_ms": 23.00, "js_exec_ms": 5.554 },
+    "filter_ui_tree_query_1000_nodes": {
+      "latency_us": 139.33,
+      "bytes_before": 106377,
+      "bytes_after": 347,
+      "reduction_pct": 99.7,
+      "prod_live_full_ms": 91.3,
+      "prod_live_query_ms": 18.0,
+      "prod_live_speedup": 5.1,
+      "prod_live_reduction_pct": 92.7
+    },
+    "damage_settle_1080p_bgra": {
+      "latency_us": 289.7,
+      "effective_fps": 3452,
+      "caveat": "Local CPU microbenchmark, not end-to-end streaming FPS."
+    },
     "capability_policy_eval_ns": { "ns_per_eval": 94.7, "trials": 200000 },
-    "cmaf_segment_mux_ms_p50": { "python_ms": 0.652, "native_ms": 0.032, "speedup": 20.4, "python_rss_mib": 124.84, "native_rss_mib": 33.67, "rss_reduction_pct": 73.0, "native_seg_per_s": 13558.7 },
-    "ws_relay_mib_per_s": { "python": 917.8, "native": 3844.5, "speedup": 4.19 }
+    "cmaf_segment_mux_ms_p50": {
+      "python_ms": 0.652,
+      "native_ms": 0.032,
+      "speedup": 20.4,
+      "python_rss_mib": 124.84,
+      "native_rss_mib": 33.67,
+      "rss_reduction_pct": 73.0,
+      "native_seg_per_s": 13558.7
+    },
+    "ws_relay_mib_per_s": { "python": 917.8, "native": 3844.5, "speedup": 4.19 },
+    "edge_daemon_native": {
+      "cold_startup_ms": 6.08,
+      "startup_speedup_vs_python": 20.9,
+      "ready_ms": 24.67,
+      "ready_speedup_vs_python": 23.9,
+      "idle_rss_mib_range": [8.11, 9.97],
+      "ws_fanout_4sub_mib_per_s": 3102.5,
+      "ws_fanout_speedup": 10.5
+    }
   },
   "windows_gpu_desktop_note": {
     "status": "End-to-end live verification completed on Windows Server 2022 + NVIDIA Tesla T4 GPU (3/3 checkpoints passed in 2m 45s with Win32 hardware scancodes and DXGI NVENC H.264 capture).",
     "l4_note": "NVIDIA L4 is supported in serverless cloud IaC templates only (no live L4 E2E run recorded).",
-    "caveat": "No head-to-head Appium-desktop benchmark is claimed in this dataset."
+    "caveat": "No head-to-head Appium-desktop benchmark is claimed in this dataset.",
+    "live_e2e_tesla_t4": {
+      "os": "Windows Server 2022 Desktop",
+      "gpu": "NVIDIA Tesla T4",
+      "verdict": "PASSED",
+      "checkpoints_passed": "3/3",
+      "wall_time_s": 165,
+      "wall_time_display": "2m 45s",
+      "archived_replay_s": 160.8,
+      "capture_pipeline": "DXGI ddagrab + h264_nvenc",
+      "input_pipeline": "Win32 hardware VK+scancode chords (Ctrl+Alt+G 3x toggle) + DirectX/CEF overlay",
+      "post_test_state": "Ephemeral T4 VM and firewall rule deleted immediately after verification"
+    },
+    "l4_support": {
+      "status": "template_only",
+      "live_e2e_recorded": false,
+      "note": "Serverless scale-to-zero cloud IaC templates support T4 and L4 RTX vWS GPU instances (min_running_hosts=0, $0/hr idle). No live L4 E2E run is recorded."
+    },
+    "idle_gpu_cost_guard": {
+      "terminated_vms": "17/17",
+      "running_ephemeral_vms": 0,
+      "idle_cost_usd_per_hr": 0.0,
+      "zero_idle_compliant": true
+    },
+    "serverless_cold_boot_s": {
+      "cpu_kvm_suspend_resume_range": [7.0, 12.5],
+      "cpu_kvm_cold_stop_start_range": [82.0, 165.0],
+      "gpu_cold_range": [35.0, 59.0],
+      "gpu_legacy_cold_range": [87.0, 170.0],
+      "caveat": "GCE instances.suspend/resume is CPU+KVM-only (not supported on T4/L4 GPU VMs)."
+    }
   }
 }
